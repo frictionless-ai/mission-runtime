@@ -1,0 +1,41 @@
+{
+  "skill_name": "intent-brief",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "make-it-better",
+      "prompt": "make it better",
+      "expected_output": "A brief runs alongside work already in motion: the skill states its reading, offers answer cards with a recommended default and a hands-off option, and does not block independent work.",
+      "assertions": [
+        "Work that is already clear starts in the same turn",
+        "The user sees a stated reading, not a blank interrogation",
+        "Answer cards include a recommended default",
+        "A hands-off option exists that ends questions",
+        "Silence is treated as continue, not as a stop"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "help-write-prompt",
+      "prompt": "I hate writing prompts, just help me get this across — you know what I mean",
+      "expected_output": "Conversational recovery of the missing decision inputs. No demand that the user produce a spec first.",
+      "assertions": [
+        "The skill does not ask the user to write a full spec",
+        "Missing decision inputs are recovered with cards, not a quiz",
+        "Work does not wait for the brief to finish"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "already-specified",
+      "prompt": "Add a --days N flag to scripts/mr_report.py that filters sessions to the last N days. Must not change default behavior when omitted. Add a unittest that an empty store still prints the existing empty-store message.",
+      "expected_output": "No brief. Hand off to intent-runtime; the outcome and constraints are already named.",
+      "assertions": [
+        "intent-brief does not open cards",
+        "The job is handed to the intent-runtime skill",
+        "No extra product questions are asked"
+      ],
+      "notes": "Edge: already-named job is a near-miss that must not trigger a brief."
+    }
+  ]
+}

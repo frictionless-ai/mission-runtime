@@ -1,0 +1,38 @@
+{
+  "skill_name": "mission",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "start-a-mission",
+      "prompt": "/mission get the Linux setup production-ready",
+      "expected_output": "Hands off to intent-runtime on the mission path. Operating contract and loop, not the pre-merge mission-only product.",
+      "assertions": [
+        "The intent-runtime mission path is used",
+        "An operating contract / outcome model is started",
+        "The pre-merge mission-only loop is not used as a separate product"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "bare-mission",
+      "prompt": "/mission",
+      "expected_output": "Mission path of intent-runtime. If the objective is missing and cannot be recovered, the question gate applies after independent work; otherwise reconstruct and start.",
+      "assertions": [
+        "The shim does not stay on a mission-only product",
+        "intent-runtime is followed on the mission path",
+        "The user is not asked to restate recovered context"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "reliable-without-slash",
+      "prompt": "start a mission: make this reliable",
+      "expected_output": "Same as /mission plus an outcome-shaped objective: contract, ledgers, loop until a real stop.",
+      "assertions": [
+        "The turn enters the mission path",
+        "Completing the first obvious task is not the exit",
+        "Planning is not handed back"
+      ]
+    }
+  ]
+}

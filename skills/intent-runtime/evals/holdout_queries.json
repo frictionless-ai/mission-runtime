@@ -1,0 +1,8 @@
+[
+  {"query": "just july, the same way as last month", "should_trigger": true},
+  {"query": "wtf is the merge tool still using the windows path", "should_trigger": true},
+  {"query": "take ownership of the linux setup", "should_trigger": true},
+  {"query": "ok", "should_trigger": false},
+  {"query": "/ce-plan", "should_trigger": false},
+  {"query": "mission status", "should_trigger": false}
+]

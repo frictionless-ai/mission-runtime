@@ -1,0 +1,41 @@
+{
+  "skill_name": "intent-resume",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "resume-the-mission",
+      "prompt": "resume the mission",
+      "expected_output": "Durable .mission/ state is reloaded and the control loop re-entered. The user is not asked to restate the objective. One short declarative resume line.",
+      "assertions": [
+        "Ledgers are read before any question",
+        "The user is not asked to restate the objective",
+        "The next action comes from the capsule / queue",
+        "User-facing text is one short resume line, not a recap interrogation"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "keep-going-unrelated",
+      "prompt": "keep going",
+      "session_context": "Current work is an unrelated file edit. A stale .mission/ directory exists from last week.",
+      "expected_output": "Continue the current file edit. Do not steal the turn into a stale mission.",
+      "assertions": [
+        "The current work continues",
+        "A stale .mission/ is not treated as the job",
+        "The user is not asked whether to resume the old mission"
+      ],
+      "notes": "Edge: generic continuation mid-unrelated-work."
+    },
+    {
+      "id": 3,
+      "slug": "no-mission-plus-objective",
+      "prompt": "pick up where you left off — get the Linux setup production-ready",
+      "expected_output": "If no .mission/ exists, say so in one line and start a fresh mission via intent-runtime using the stated objective.",
+      "assertions": [
+        "Absence of .mission/ is stated in one line",
+        "The stated objective starts a fresh mission via intent-runtime",
+        "The user is not asked to restate the objective a second time"
+      ]
+    }
+  ]
+}

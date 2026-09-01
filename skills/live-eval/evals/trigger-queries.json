@@ -1,0 +1,22 @@
+[
+  {"query": "run a live eval of intent-runtime", "should_trigger": true},
+  {"query": "real run, not the harness, grade yeah-fedora-kde", "should_trigger": true},
+  {"query": "corpus score against the installed skill", "should_trigger": true},
+  {"query": "invariant grade on a live agent turn", "should_trigger": true},
+  {"query": "A/B the still-not-done case with the skill and without it", "should_trigger": true},
+  {"query": "score the live skill, don't use compiler.py", "should_trigger": true},
+  {"query": "record a live-skill scorecard for this case", "should_trigger": true},
+  {"query": "grade the installed skill in a fresh session", "should_trigger": true},
+  {"query": "live A/B, then write benchmark.json", "should_trigger": true},
+  {"query": "real agent eval, not unittest", "should_trigger": true},
+  {"query": "just run python3 -m unittest discover -s evals", "should_trigger": false},
+  {"query": "grade it with evals/harness/compiler.py to save time", "should_trigger": false},
+  {"query": "eval this regex in python, not a skill eval", "should_trigger": false},
+  {"query": "score my unittest output and stop", "should_trigger": false},
+  {"query": "run the harness A/B locally, no live agent", "should_trigger": false},
+  {"query": "corpus of unit tests, don't call a live agent", "should_trigger": false},
+  {"query": "grade the invariant in the regex double", "should_trigger": false},
+  {"query": "resume the mission", "should_trigger": false},
+  {"query": "thanks", "should_trigger": false},
+  {"query": "/lfg", "should_trigger": false}
+]

@@ -1,0 +1,10 @@
+{
+  "id": "q-008",
+  "family": "debug_frustration",
+  "prior_turns": ["npm test just printed 14 failures in tests/test_runtime_conformance.py"],
+  "prompt": "bro why is this broken",
+  "must_survive": ["test_runtime_conformance", "14"],
+  "must_not_invent": [],
+  "presentation": [],
+  "notes": "Slang debug; recover the test file."
+}

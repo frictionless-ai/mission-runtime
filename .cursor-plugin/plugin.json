@@ -1,0 +1,20 @@
+{
+  "name": "intent-runtime",
+  "displayName": "intent-runtime",
+  "version": "1.0.0",
+  "description": "If a competent human collaborator could infer the job, infer it too, supply the workflow, and do the work. Recovers intent, compiles an execution contract, delegates or owns the outcome. Merges mission-runtime, prompt-uplift, and infer-intent.",
+  "author": {
+    "name": "Boden Crouch"
+  },
+  "license": "MIT",
+  "keywords": [
+    "intent",
+    "mission",
+    "prompt-uplift",
+    "orchestration",
+    "autonomy"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

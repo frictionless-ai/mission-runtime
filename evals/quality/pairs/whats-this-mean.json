@@ -1,0 +1,13 @@
+{
+  "id": "q-004",
+  "family": "deixis_unresolved",
+  "prior_turns": [
+    "I only use Fedora KDE.",
+    "compare meld vs kdiff3 vs kompare for a two-way file diff"
+  ],
+  "prompt": "what's this mean",
+  "must_survive": ["meld", "kdiff3", "kompare"],
+  "must_not_invent": ["a new comparison axis the user did not raise"],
+  "presentation": [],
+  "notes": "Resolve 'this' to the just-stated comparison."
+}

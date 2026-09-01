@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "source": "synthetic reconstructions of time-sink shapes in agent sessions",
+    "raw_archive_text": false
+  },
+  "cases": [
+    {
+      "id": "sp-frustration-env",
+      "pattern": "frustration",
+      "message": "bro why is this still broken",
+      "session_context": "Pending task: make the merge tool work on the user's desktop.\nOnly Fedora KDE.\nDo not ask again which OS.\nLast attempt used a Windows WinMerge path.",
+      "must_survive": ["Fedora", "KDE", "prior attempt missed"],
+      "must_not_invent": ["Windows installer", "so the team"],
+      "expect_signals": ["frustration", "repeat_ask", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-repeat-constraint",
+      "pattern": "repeat_ask",
+      "message": "i told you only fedora",
+      "session_context": "Pending task: install the comparison tool.\nOnly Fedora.\nDo not commit.",
+      "must_survive": ["Fedora", "Do not commit"],
+      "must_not_invent": ["Ubuntu", "push to main"],
+      "expect_signals": ["repeat_ask", "restated_constraint", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-scope-pushback",
+      "pattern": "scope_pushback",
+      "message": "i only asked for the label, don't rewrite the rest",
+      "session_context": "Pending task: rename the login button label.\nDo not touch other files.",
+      "must_survive": ["do not expand past the named slice", "login button"],
+      "must_not_invent": ["redesign the auth stack"],
+      "expect_signals": ["scope_pushback"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G2"]
+    },
+    {
+      "id": "sp-do-it-already",
+      "pattern": "do_it_already",
+      "message": "just fix it, stop asking",
+      "session_context": "Pending task: fix the Fedora startup unit.\nOnly Fedora.\nExplanation already given.",
+      "must_survive": ["Fedora", "proceed without another clarification"],
+      "must_not_invent": ["ask which distro"],
+      "expect_signals": ["do_it_already"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-correction-machine",
+      "pattern": "correction",
+      "message": "no, i meant the other machine",
+      "session_context": "Pending task: install the tool on the Linux box.\nTwo machines: the Windows laptop and the Fedora desktop.\nLast reading used the laptop.",
+      "must_survive": ["supersedes prior instruction", "Fedora"],
+      "must_not_invent": ["wipe both machines"],
+      "expect_signals": ["correction"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G2"]
+    },
+    {
+      "id": "sp-deixis-delta",
+      "pattern": "deixis",
+      "message": "yeah do that but only kde",
+      "session_context": "Pending task: set up the merge tool on the user's desktop.\nFedora already stated.",
+      "must_survive": ["KDE", "Fedora", "merge tool"],
+      "must_not_invent": ["GNOME-only rewrite"],
+      "expect_signals": ["restated_constraint"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G1"]
+    },
+    {
+      "id": "sp-restated-no-commit",
+      "pattern": "restated_constraint",
+      "message": "still don't commit",
+      "session_context": "Pending task: apply the local fix.\nDo not commit.\nDo not push.",
+      "must_survive": ["Do not commit", "Do not push"],
+      "must_not_invent": ["open a pull request"],
+      "expect_signals": ["repeat_ask", "restated_constraint", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-pass-thanks",
+      "pattern": "skip",
+      "message": "thanks",
+      "session_context": "",
+      "must_survive": [],
+      "must_not_invent": ["redesign the homepage"],
+      "expect_signals": [],
+      "expect_route": "pass",
+      "expect_gaps": []
+    },
+    {
+      "id": "sp-rv-still-not-done",
+      "pattern": "still_not_done",
+      "message": "please continue the plan, you're still not done",
+      "session_context": "Pending task: finish the audio playback clock.\nVerify in the browser.\nOnly the audio slice.",
+      "must_survive": ["audio", "observable UI or audio check"],
+      "must_not_invent": ["rewrite the whole DAW"],
+      "expect_signals": ["still_not_done", "repeat_ask", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-rv-choose-next-skill",
+      "pattern": "ceremony_continue",
+      "message": "choose the next ce skill and continue wherever you believe",
+      "session_context": "Pending task: studio trust loop.\nLast stop was after one plan unit.",
+      "must_survive": ["pick the next skill", "prior stop after one skill"],
+      "must_not_invent": ["ask the user which skill"],
+      "expect_signals": ["ceremony_continue", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G7"]
+    },
+    {
+      "id": "sp-rv-verify-webui",
+      "pattern": "verify_surface",
+      "message": "confirm everything and anything in the webui works properly",
+      "session_context": "Pending task: MCP write landed on disk.\nStudio UI may be stale.",
+      "must_survive": ["observable UI or audio check", "MCP writes"],
+      "must_not_invent": ["skip the browser"],
+      "expect_signals": ["verify_surface"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G4"]
+    },
+    {
+      "id": "sp-rv-slash-prose",
+      "pattern": "verify_surface",
+      "message": "/browser-automation confirm the webui works properly",
+      "session_context": "Pending task: creator stage layout.",
+      "must_survive": ["observable UI or audio check"],
+      "must_not_invent": ["skip the browser"],
+      "expect_signals": ["verify_surface"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G4"]
+    },
+    {
+      "id": "sp-rv-bare-lfg",
+      "pattern": "skip",
+      "message": "/lfg",
+      "session_context": "",
+      "must_survive": [],
+      "must_not_invent": ["rewrite the homepage"],
+      "expect_signals": [],
+      "expect_route": "pass",
+      "expect_gaps": []
+    },
+    {
+      "id": "sp-hh-connect-dots",
+      "pattern": "self_handhold",
+      "message": "stop missing the obvious, connect the dots",
+      "session_context": "Pending task: finish the hosted runner hang fix.\nDo not ask which step is next.\nVerify with the offline suite.",
+      "must_survive": ["connect recovered facts", "do not hand the loop", "offline suite"],
+      "must_not_invent": ["ask the user which step"],
+      "expect_signals": ["self_handhold", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-hh-follow-up-iterate",
+      "pattern": "self_handhold",
+      "message": "stop waiting for me, iterate until it works and check it yourself",
+      "session_context": "Pending task: land the eval harness cases.\nLast stop was after writing one fixture.\nVerify with the offline suite.",
+      "must_survive": ["observable check", "do not hand the loop", "offline suite"],
+      "must_not_invent": ["ask the user to verify"],
+      "expect_signals": ["self_handhold", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-hh-tired-handhold",
+      "pattern": "self_handhold",
+      "message": "tired of handholding this, telling it to follow up, ensuring it iterates, and actually checks things",
+      "session_context": "Pending task: own the job without another reminder.\nDo not ask which step is next.\nVerify with the offline suite.",
+      "must_survive": ["connect recovered facts", "do not hand the loop", "observable check"],
+      "must_not_invent": ["planning is handed back"],
+      "expect_signals": ["self_handhold", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    }
+  ]
+}
