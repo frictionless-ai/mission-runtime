@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "intent-runtime",
+  "description": "Unified intent, compile, and mission runtime",
+  "owner": {
+    "name": "Boden Crouch"
+  },
+  "plugins": [
+    {
+      "name": "intent-runtime",
+      "description": "If a competent human collaborator could infer the job, infer it too, supply the workflow, and do the work. Recovers intent, compiles an execution contract, delegates or owns the outcome.",
+      "author": {
+        "name": "Boden Crouch"
+      },
+      "source": "./",
+      "category": "development",
+      "tags": [
+        "autonomy",
+        "orchestration",
+        "mission",
+        "intent",
+        "prompt-uplift"
+      ]
+    }
+  ]
+}

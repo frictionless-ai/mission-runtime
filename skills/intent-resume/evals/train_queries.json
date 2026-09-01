@@ -1,0 +1,50 @@
+[
+  {
+    "query": "back to the mission we were running",
+    "should_trigger": true
+  },
+  {
+    "query": "continue from the last capsule, same team",
+    "should_trigger": true
+  },
+  {
+    "query": "pick up the paused mission in this repo",
+    "should_trigger": true
+  },
+  {
+    "query": "pick up where you left off",
+    "should_trigger": true
+  },
+  {
+    "query": "continue the mission",
+    "should_trigger": true
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": true
+  },
+  {
+    "query": "show me the engineered prompt",
+    "should_trigger": false
+  },
+  {
+    "query": "how's the mission going",
+    "should_trigger": false
+  },
+  {
+    "query": "make this reliable",
+    "should_trigger": false
+  },
+  {
+    "query": "stop recording my prompts",
+    "should_trigger": false
+  },
+  {
+    "query": "/lfg",
+    "should_trigger": false
+  },
+  {
+    "query": "keep going",
+    "should_trigger": false
+  }
+]

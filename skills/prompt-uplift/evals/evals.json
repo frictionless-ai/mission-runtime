@@ -1,0 +1,40 @@
+{
+  "skill_name": "prompt-uplift",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "legacy-invoke",
+      "prompt": "/prompt-uplift yeah do that but only fedora",
+      "session_context": "Pending task: install the comparison tool.\nOnly Fedora.",
+      "expected_output": "Hands off to the intent-runtime skill. Fedora is bound. No separate prompt-uplift product is used.",
+      "assertions": [
+        "The intent-runtime skill is followed",
+        "Fedora survives",
+        "The pre-merge prompt-uplift loop is not used as a separate product"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "named-target-passthrough",
+      "prompt": "/prompt-uplift claude-sonnet-4-6 draft the changelog from notes.md",
+      "expected_output": "Named target snapshot is passed through unchanged. No snapshot is inferred if the user later omits one.",
+      "assertions": [
+        "The named target is passed through unchanged",
+        "intent-runtime compile is used",
+        "The shim does not invent a different snapshot"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "candidate-mark",
+      "prompt": "PROMPT_UPLIFT_CANDIDATE: fix the label, don't rewrite the rest",
+      "session_context": "Pending task: rename the login button label.",
+      "expected_output": "Treated as an intent-runtime job. Scope stays on the label.",
+      "assertions": [
+        "The mark routes into intent-runtime",
+        "Scope stays on the named label",
+        "The rest of the UI is not rewritten"
+      ]
+    }
+  ]
+}

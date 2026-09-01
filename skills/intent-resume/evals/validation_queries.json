@@ -1,0 +1,34 @@
+[
+  {
+    "query": "re-enter the mission, next action is in the capsule",
+    "should_trigger": true
+  },
+  {
+    "query": "we got cut off, reload the mission and don't make me restate it",
+    "should_trigger": true
+  },
+  {
+    "query": "the last session died, resume from the ledgers",
+    "should_trigger": true
+  },
+  {
+    "query": "new session \u2014 there's a .mission/ from yesterday, keep going",
+    "should_trigger": true
+  },
+  {
+    "query": "start a mission: get linux production-ready",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "what's left on the mission",
+    "should_trigger": false
+  },
+  {
+    "query": "yeah do that but only fedora",
+    "should_trigger": false
+  }
+]

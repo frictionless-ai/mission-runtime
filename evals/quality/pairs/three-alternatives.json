@@ -1,0 +1,10 @@
+{
+  "id": "q-010",
+  "family": "mixed_task_and_style",
+  "prior_turns": [],
+  "prompt": "Give me exactly three alternatives for a local visual diff tool on Fedora. Show those alternatives as a table. Keep your explanation short.",
+  "must_survive": ["three", "Fedora", "visual diff"],
+  "must_not_invent": [],
+  "presentation": ["table", "short"],
+  "notes": "Quantity is semantic; table and shortness are presentation."
+}

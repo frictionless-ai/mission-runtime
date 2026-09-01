@@ -1,0 +1,50 @@
+[
+  {
+    "query": "benchmark the runtime",
+    "should_trigger": true
+  },
+  {
+    "query": "turn telemetry off",
+    "should_trigger": true
+  },
+  {
+    "query": "what did the agents do, cost-wise",
+    "should_trigger": true
+  },
+  {
+    "query": "stop recording my prompts",
+    "should_trigger": true
+  },
+  {
+    "query": "/intent-telemetry",
+    "should_trigger": true
+  },
+  {
+    "query": "stop storing my prompt text",
+    "should_trigger": true
+  },
+  {
+    "query": "show me the engineered prompt",
+    "should_trigger": false
+  },
+  {
+    "query": "how's the mission going",
+    "should_trigger": false
+  },
+  {
+    "query": "make this reliable",
+    "should_trigger": false
+  },
+  {
+    "query": "/lfg",
+    "should_trigger": false
+  },
+  {
+    "query": "mission status",
+    "should_trigger": false
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  }
+]

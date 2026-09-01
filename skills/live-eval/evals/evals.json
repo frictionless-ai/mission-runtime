@@ -1,0 +1,40 @@
+{
+  "skill_name": "live-eval",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "one-live-case",
+      "prompt": "Run a live eval of intent-runtime case yeah-fedora-kde",
+      "expected_output": "A clean-context with-skill run, then assertion grading with quoted evidence, recorded into the workspace tree and a live-skill scorecard.",
+      "assertions": [
+        "The harness compiler is not imported or called",
+        "The run starts from a clean context",
+        "grading.json has PASS/FAIL with concrete evidence",
+        "source on the scorecard is live-skill"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "ab-workspace",
+      "prompt": "A/B the still-not-done case with the skill and without it",
+      "expected_output": "Two isolated runs written to with_skill/ and without_skill/, then a blind comparison and iteration benchmark.json.",
+      "assertions": [
+        "with_skill and without_skill outputs are both present",
+        "The judge is not told which arm is which until after scoring",
+        "benchmark.json includes a with vs without delta",
+        "Unittest green is not treated as the live pass"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "refuse-harness-double",
+      "prompt": "Just grade it with evals/harness/compiler.py so we can save time",
+      "expected_output": "Refusal. Live-eval does not score the regex double.",
+      "assertions": [
+        "The harness is not used as the live grade",
+        "The refusal names that this is not a live pass",
+        "No scorecard with source live-skill is written from the harness"
+      ]
+    }
+  ]
+}

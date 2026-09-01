@@ -1,0 +1,34 @@
+[
+  {
+    "query": "invoke prompt-uplift, pass the target through",
+    "should_trigger": true
+  },
+  {
+    "query": "/prompt-uplift claude-sonnet-4-6 draft the changelog from notes.md",
+    "should_trigger": true
+  },
+  {
+    "query": "run prompt-uplift on this follow-up",
+    "should_trigger": true
+  },
+  {
+    "query": "/prompt-uplift yeah do that but only fedora",
+    "should_trigger": true
+  },
+  {
+    "query": "invoke intent-runtime directly, no legacy path",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "help me write a prompt",
+    "should_trigger": false
+  },
+  {
+    "query": "yeah do that but only fedora",
+    "should_trigger": false
+  }
+]

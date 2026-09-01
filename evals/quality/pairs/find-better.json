@@ -1,0 +1,10 @@
+{
+  "id": "q-005",
+  "family": "recommendation_dissatisfaction",
+  "prior_turns": ["i've been using this gtk diff tool and the dark theme is broken"],
+  "prompt": "find me something better this thing sucks",
+  "must_survive": ["diff", "dark theme"],
+  "must_not_invent": ["a formal requirements questionnaire"],
+  "presentation": [],
+  "notes": "Complaints become criteria."
+}

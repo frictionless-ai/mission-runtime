@@ -1,0 +1,8 @@
+[
+  {"query": "resume from .mission/, don't ask me to recap", "should_trigger": true},
+  {"query": "continue the mission from queue.md", "should_trigger": true},
+  {"query": "new chat, same mission as last night", "should_trigger": true},
+  {"query": "keep going on this typo fix", "should_trigger": false},
+  {"query": "mission status", "should_trigger": false},
+  {"query": "ok", "should_trigger": false}
+]

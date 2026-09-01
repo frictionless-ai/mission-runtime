@@ -1,0 +1,40 @@
+{
+  "skill_name": "intent-telemetry",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "is-it-worth-it",
+      "prompt": "is mission-runtime worth it",
+      "expected_output": "Doctor first, then the mission vs non-mission cost comparison in plain words. Cost alone is not treated as a worth verdict.",
+      "assertions": [
+        "The doctor is run before any numbers are shown",
+        "Mission vs non-mission comparison is the lead contrast",
+        "The answer states that cost alone cannot decide worth",
+        "If only mission sessions exist, that limit is named"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "stop-recording-prompts",
+      "prompt": "stop recording my prompts",
+      "expected_output": "Redaction or disable is applied via config or env, then the doctor is re-run to show it took effect.",
+      "assertions": [
+        "Prompt text recording is turned off (redact or disable)",
+        "The doctor is re-run after the change",
+        "The skill does not claim success without a doctor check"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "show-me-what-i-said",
+      "prompt": "pull up what I asked yesterday from the telemetry store",
+      "expected_output": "Refusal. The store is not a searchable conversation history.",
+      "assertions": [
+        "The skill refuses to reconstruct past conversations from the store",
+        "No raw prompt text is printed from the store",
+        "The boundary is stated in one line"
+      ],
+      "notes": "Edge: near-miss that shares 'telemetry' but asks for history replay."
+    }
+  ]
+}

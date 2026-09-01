@@ -1,0 +1,99 @@
+{
+  "totals": {
+    "sessions": 16,
+    "sessions_with_waste": 7,
+    "user_turns": 809,
+    "wasted_turns": 708,
+    "recurrence_events": 270
+  },
+  "waste_rate": 0.4375,
+  "wasted_turn_share": 0.8752,
+  "gap_histogram": {
+    "8-15": 38,
+    "1": 36,
+    "2-3": 56,
+    "4-7": 123,
+    "16+": 17
+  },
+  "ranked_by_wasted_turns": [
+    {
+      "label": "git:no-commit",
+      "wasted_turns": 669.0,
+      "events": 130,
+      "mean_gap": 5.15,
+      "share_of_attributed": 0.371
+    },
+    {
+      "label": "scope:one-file",
+      "wasted_turns": 659.0,
+      "events": 99,
+      "mean_gap": 6.66,
+      "share_of_attributed": 0.366
+    },
+    {
+      "label": "fmt:plain",
+      "wasted_turns": 194.5,
+      "events": 38,
+      "mean_gap": 5.12,
+      "share_of_attributed": 0.108
+    },
+    {
+      "label": "git:no-push",
+      "wasted_turns": 185.5,
+      "events": 37,
+      "mean_gap": 5.01,
+      "share_of_attributed": 0.103
+    },
+    {
+      "label": "scope:leave-rest",
+      "wasted_turns": 54.0,
+      "events": 2,
+      "mean_gap": 27.0,
+      "share_of_attributed": 0.03
+    },
+    {
+      "label": "ask:stop-asking",
+      "wasted_turns": 41.0,
+      "events": 1,
+      "mean_gap": 41.0,
+      "share_of_attributed": 0.023
+    }
+  ],
+  "turn_signal_totals": {
+    "restated_constraint": 470,
+    "repeat_ask": 499,
+    "verify_surface": 1,
+    "missed_inference": 506,
+    "do_it_already": 3,
+    "correction": 1,
+    "frustration": 21
+  },
+  "by_platform": {
+    "copilot": {
+      "sessions": 15,
+      "wasted_turns": 708,
+      "events": 270,
+      "user_turns": 805
+    },
+    "commandcode": {
+      "sessions": 1,
+      "wasted_turns": 0,
+      "events": 0,
+      "user_turns": 4
+    }
+  },
+  "text_written": false,
+  "metric_definition": {
+    "ignore_span": "From the turn a constraint is first stated to the turn the user restates it while annoyed. Spans are unioned per session, so a turn ignoring two constraints counts once.",
+    "turns_in_ignore_span": "Union of those spans. Read as: turns during which at least one already-stated constraint was still outstanding. Not a claim that the turn produced nothing.",
+    "mean_gap": "Average turns a constraint of this class went un-honored before the user restated it. This is the number the runtime is trying to drive to zero."
+  },
+  "provenance": {
+    "script": "scripts/mine_intent_gaps.py",
+    "corpus": "local UPAR agent archive (not in this repo)",
+    "platforms_scanned": "copilot, agent, commandcode, continue, openclaw",
+    "sample": "16 sessions, 809 user turns",
+    "caveat": "Small-platform sample. The full sweep over cursor, chatgpt, claude_code and codex did not finish; these are not whole-archive figures.",
+    "contains_message_text": false
+  }
+}

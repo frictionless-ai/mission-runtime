@@ -1,0 +1,10 @@
+{
+  "id": "q-006",
+  "family": "debug_frustration",
+  "prior_turns": ["in the playlist view the bitrate column is on and low bitrate first is checked"],
+  "prompt": "why tf is it sorting it like this i have low bitrate first enabled",
+  "must_survive": ["bitrate", "sort", "playlist"],
+  "must_not_invent": [],
+  "presentation": [],
+  "notes": "Setting named in passing is recovered context."
+}
