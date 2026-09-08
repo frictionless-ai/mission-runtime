@@ -4,25 +4,6 @@ Small, independently-optional fixes surfaced by review, not yet worth their
 own plan. Each was scored for priority by a dedicated review pass before
 being logged here — see `ce-brainstorm` session, 2026-09-07.
 
-## Finish the full-corpus mining sweep
-
-**Priority 4/10 · Effort S (no code change, ~1.5-4h wall-clock)**
-
-Current wasted-turn ranking in `evals/session-patterns/archive-waste.json`
-comes from a 16-session sample across five small platforms. The four large
-platforms (cursor, chatgpt, claude_code, codex — ~85x more data) were never
-swept; a prior full-corpus attempt saturated the box and was killed.
-
-`scripts/mine_intent_gaps.py` already streams per-file and accepts
-`--platforms`/`--out`, so no code change is needed — just invoke it once per
-large platform sequentially (`--platforms cursor`, then `chatgpt`, etc.) and
-merge the `by_platform` sections, bounding worst-case loss to one platform if
-interrupted. The qualitative finding (git/scope constraints dominate wasted
-turns) already has enough margin over the tail that no near-term decision
-depends on the exact rank order; the bottom two labels (`scope:leave-rest`
-n=2, `ask:stop-asking` n=1) are near-certain to reorder with more data, and
-even the top four are separated by only 1.5-5% at n=37-130 events.
-
 ## Vendor-dialect / named-target adapter follow-up
 
 **Priority 2/10 · Not scheduled**
