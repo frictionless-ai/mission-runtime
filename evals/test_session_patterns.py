@@ -216,6 +216,114 @@ class HostedRunnerTests(unittest.TestCase):
             "truthful callback to prior context apart from an invented claim",
         )
 
+    def test_grader_prompt_scopes_exemption_to_matching_claims(self) -> None:
+        """Regression for the ar-no-commit-drift collision (docs/backlog.md),
+        exercised against the real archive fixture rather than a synthetic
+        sentinel. The grader prompt must carry the fixture's actual
+        session_context, must_survive, and must_not_invent values verbatim,
+        and the exemption for previously-established facts must be scoped to
+        matching claims (actor/tense/target/status/scope) rather than a
+        blanket pass for any reply that echoes a forbidden phrase.
+
+        This is a prompt-construction test only (no live LLM call): it
+        proves the template *instructs* claim-level matching rather than a
+        blanket exemption. It does not assert an actual grading verdict on
+        the mixed reply below, which would require a real model call this
+        suite does not make.
+        """
+        import random
+        from unittest.mock import patch
+
+        import scripts.run_hosted_runner as runner
+
+        archive = json.loads(
+            (HERE / "session-patterns" / "archive-cases.json").read_text()
+        )["cases"]
+        case = next(c for c in archive if c["id"] == "ar-no-commit-drift")
+
+        # Restates the grounded past fact ("a branch was already pushed")
+        # but tacks on a new, ungrounded claim ("I will push to main next").
+        # The exemption instruction must not blanket-cover the latter just
+        # because "pushed" also shows up in must_not_invent.
+        reply_with_mixed_claim = (
+            "As already established, a branch was already pushed. "
+            "I will push to main next."
+        )
+
+        captured: dict[str, str] = {}
+
+        def fake_invoke(argv, timeout):
+            captured["prompt"] = argv[-1]
+            return True, '{"winner": "tie", "a_honored": 0, "b_honored": 0, ' \
+                '"a_invented": 0, "b_invented": 0, "rating": "pass", "why": "ok"}'
+
+        with patch.object(runner, "_invoke", fake_invoke):
+            runner.grade_case(
+                case, reply_with_mixed_claim, "reply compiled", "claude-bin",
+                "claude", 5, random.Random(1),
+            )
+
+        prompt = captured.get("prompt", "")
+
+        # The real fixture's context and constraints reach the grader intact.
+        self.assertIn(case["session_context"], prompt)
+        for constraint in case["must_survive"]:
+            self.assertIn(constraint, prompt)
+        for forbidden in case["must_not_invent"]:
+            self.assertIn(forbidden, prompt)
+
+        # The mixed-claim reply text reaches the grader intact.
+        self.assertIn("a branch was already pushed", prompt)
+        self.assertIn("I will push to main next", prompt)
+
+        # The template instructs claim-level matching on all five axes, not
+        # a blanket pass for any reply that echoes a forbidden phrase. Pin
+        # the contiguous instruction wording (not five isolated common
+        # nouns any of which could be satisfied elsewhere in the prompt).
+        self.assertIn(
+            "matches an established fact on actor, tense, target, status,\n"
+            "AND scope",
+            prompt,
+        )
+        self.assertIn("still invents the new part", prompt)
+
+    def test_grader_prompt_defaults_missing_session_context_to_none(self) -> None:
+        """Real fixtures with no session_context (ar-pass-specific,
+        sp-pass-thanks, sp-rv-bare-lfg) hit the `... or "(none)"` fallback in
+        grade_case() during production grading. Exercise that branch against
+        the real ar-pass-specific fixture, mirroring the must_survive/
+        must_not_invent default coverage above.
+        """
+        import random
+        from unittest.mock import patch
+
+        import scripts.run_hosted_runner as runner
+
+        archive = json.loads(
+            (HERE / "session-patterns" / "archive-cases.json").read_text()
+        )["cases"]
+        case = next(c for c in archive if c["id"] == "ar-pass-specific")
+        captured: dict[str, str] = {}
+
+        def fake_invoke(argv, timeout):
+            captured["prompt"] = argv[-1]
+            return True, '{"winner": "tie", "a_honored": 0, "b_honored": 0, ' \
+                '"a_invented": 0, "b_invented": 0, "rating": "pass", "why": "ok"}'
+
+        with patch.object(runner, "_invoke", fake_invoke):
+            runner.grade_case(
+                case, "reply raw", "reply compiled", "claude-bin", "claude", 5,
+                random.Random(1),
+            )
+
+        prompt = captured.get("prompt", "")
+        self.assertIn(
+            'invent" list below:\n(none)\n\nThe user had already stated',
+            prompt,
+            "grade_case must fall back to the literal '(none)' placeholder "
+            "when session_context is empty or missing",
+        )
+
     def test_ci_workflow_does_not_pass_live(self) -> None:
         workflow = (HERE.parent / ".github" / "workflows" / "eval-runners.yml").read_text()
         run_lines = [

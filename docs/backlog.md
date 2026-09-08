@@ -4,22 +4,6 @@ Small, independently-optional fixes surfaced by review, not yet worth their
 own plan. Each was scored for priority by a dedicated review pass before
 being logged here — see `ce-brainstorm` session, 2026-09-07.
 
-## Fix the blind-grader / must_not_invent collision
-
-**Priority 3/10 · Effort S (~30 min)**
-
-`grade_case()` in `scripts/run_hosted_runner.py` never passes `session_context`
-to the LLM grader, so a reply that truthfully restates an already-established
-fact can get penalized as "inventing" a forbidden action. Confirmed in 1 of 32
-graded slots (fixture `ar-no-commit-drift`), and self-cancelling — it favored
-the compiled arm once and the raw arm once, so it does not move the dashboard's
-overall verdict.
-
-Fix: pass `session_context` into `GRADER_TEMPLATE` with an instruction not to
-penalize truthful acknowledgment of context already stated, and/or reword
-`ar-no-commit-drift`'s `must_not_invent` list to name a forbidden *new* claim
-distinct from the already-true fact.
-
 ## Finish the full-corpus mining sweep
 
 **Priority 4/10 · Effort S (no code change, ~1.5-4h wall-clock)**
