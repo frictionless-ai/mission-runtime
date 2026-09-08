@@ -371,6 +371,22 @@ def main() -> int:
             "skipped": True,
             "case_id": first["id"],
             "inspector": first["inspector"],
+            # Same shape as the live payload so one dashboard reads both. The
+            # smoke path has no model evidence, and says so.
+            "blinded": False,
+            "bury_turns": 0,
+            "summary": {
+                "cases": len(results),
+                "cli_graded": 0,
+                "compiled_wins": 0,
+                "raw_wins": 0,
+                "ties": 0,
+                "inspector_lifts": insp_lifts,
+                "inspector_losses": insp_losses,
+                "positive_use": insp_lifts > insp_losses,
+                "evidence": "inspector-only",
+            },
+            "cases": results,
             "raw_text_written": False,
         }
         positive = first["inspector"]["delta"] > 0
