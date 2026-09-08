@@ -1,72 +1,230 @@
 {
   "totals": {
-    "sessions": 16,
-    "sessions_with_waste": 7,
-    "user_turns": 809,
-    "wasted_turns": 708,
-    "recurrence_events": 270
+    "sessions": 4918,
+    "sessions_with_waste": 297,
+    "user_turns": 56903,
+    "wasted_turns": 17586,
+    "recurrence_events": 9020
   },
-  "waste_rate": 0.4375,
-  "wasted_turn_share": 0.8752,
+  "waste_rate": 0.0604,
+  "wasted_turn_share": 0.3091,
   "gap_histogram": {
-    "8-15": 38,
-    "1": 36,
-    "2-3": 56,
-    "4-7": 123,
-    "16+": 17
+    "8-15": 193,
+    "1": 7611,
+    "2-3": 607,
+    "4-7": 377,
+    "16+": 232
   },
   "ranked_by_wasted_turns": [
     {
-      "label": "git:no-commit",
-      "wasted_turns": 669.0,
-      "events": 130,
-      "mean_gap": 5.15,
-      "share_of_attributed": 0.371
-    },
-    {
       "label": "scope:one-file",
-      "wasted_turns": 659.0,
-      "events": 99,
-      "mean_gap": 6.66,
-      "share_of_attributed": 0.366
+      "wasted_turns": 11615.0,
+      "events": 6830,
+      "mean_gap": 1.7,
+      "share_of_attributed": 0.422
     },
     {
-      "label": "fmt:plain",
-      "wasted_turns": 194.5,
-      "events": 38,
-      "mean_gap": 5.12,
-      "share_of_attributed": 0.108
+      "label": "act:finish-all",
+      "wasted_turns": 4265.0,
+      "events": 969,
+      "mean_gap": 4.4,
+      "share_of_attributed": 0.155
+    },
+    {
+      "label": "git:no-commit",
+      "wasted_turns": 4227.5,
+      "events": 655,
+      "mean_gap": 6.45,
+      "share_of_attributed": 0.154
+    },
+    {
+      "label": "runtime:node",
+      "wasted_turns": 2022.2,
+      "events": 68,
+      "mean_gap": 29.74,
+      "share_of_attributed": 0.073
     },
     {
       "label": "git:no-push",
-      "wasted_turns": 185.5,
-      "events": 37,
-      "mean_gap": 5.01,
-      "share_of_attributed": 0.103
+      "wasted_turns": 1672.2,
+      "events": 209,
+      "mean_gap": 8.0,
+      "share_of_attributed": 0.061
+    },
+    {
+      "label": "fmt:plain",
+      "wasted_turns": 1313.5,
+      "events": 134,
+      "mean_gap": 9.8,
+      "share_of_attributed": 0.048
+    },
+    {
+      "label": "env:windows",
+      "wasted_turns": 687.0,
+      "events": 103,
+      "mean_gap": 6.67,
+      "share_of_attributed": 0.025
+    },
+    {
+      "label": "runtime:python",
+      "wasted_turns": 676.0,
+      "events": 56,
+      "mean_gap": 12.07,
+      "share_of_attributed": 0.025
     },
     {
       "label": "scope:leave-rest",
-      "wasted_turns": 54.0,
-      "events": 2,
-      "mean_gap": 27.0,
-      "share_of_attributed": 0.03
+      "wasted_turns": 258.0,
+      "events": 38,
+      "mean_gap": 6.79,
+      "share_of_attributed": 0.009
     },
     {
       "label": "ask:stop-asking",
-      "wasted_turns": 41.0,
+      "wasted_turns": 130.5,
+      "events": 128,
+      "mean_gap": 1.02,
+      "share_of_attributed": 0.005
+    },
+    {
+      "label": "runtime:java",
+      "wasted_turns": 125.0,
+      "events": 27,
+      "mean_gap": 4.63,
+      "share_of_attributed": 0.005
+    },
+    {
+      "label": "env:fedora",
+      "wasted_turns": 108.2,
+      "events": 22,
+      "mean_gap": 4.92,
+      "share_of_attributed": 0.004
+    },
+    {
+      "label": "env:macos",
+      "wasted_turns": 83.5,
+      "events": 14,
+      "mean_gap": 5.96,
+      "share_of_attributed": 0.003
+    },
+    {
+      "label": "env:kde",
+      "wasted_turns": 57.2,
+      "events": 6,
+      "mean_gap": 9.53,
+      "share_of_attributed": 0.002
+    },
+    {
+      "label": "act:read-context",
+      "wasted_turns": 50.0,
+      "events": 19,
+      "mean_gap": 2.63,
+      "share_of_attributed": 0.002
+    },
+    {
+      "label": "tool:pkg",
+      "wasted_turns": 45.5,
+      "events": 7,
+      "mean_gap": 6.5,
+      "share_of_attributed": 0.002
+    },
+    {
+      "label": "tool:docker",
+      "wasted_turns": 38.0,
+      "events": 19,
+      "mean_gap": 2.0,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "act:actually-run",
+      "wasted_turns": 32.0,
+      "events": 25,
+      "mean_gap": 1.28,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "act:no-placeholder",
+      "wasted_turns": 26.5,
+      "events": 54,
+      "mean_gap": 0.49,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "env:wsl",
+      "wasted_turns": 20.0,
+      "events": 3,
+      "mean_gap": 6.67,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "env:ubuntu",
+      "wasted_turns": 16.5,
+      "events": 7,
+      "mean_gap": 2.36,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "scope:dont-touch",
+      "wasted_turns": 15.5,
+      "events": 4,
+      "mean_gap": 3.88,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "git:no-github",
+      "wasted_turns": 14.8,
+      "events": 7,
+      "mean_gap": 2.11,
+      "share_of_attributed": 0.001
+    },
+    {
+      "label": "fmt:less-writing",
+      "wasted_turns": 11.5,
+      "events": 5,
+      "mean_gap": 2.3,
+      "share_of_attributed": 0.0
+    },
+    {
+      "label": "fmt:no-comments",
+      "wasted_turns": 5.0,
+      "events": 4,
+      "mean_gap": 1.25,
+      "share_of_attributed": 0.0
+    },
+    {
+      "label": "env:gnome",
+      "wasted_turns": 5.0,
+      "events": 2,
+      "mean_gap": 2.5,
+      "share_of_attributed": 0.0
+    },
+    {
+      "label": "scope:no-rewrite",
+      "wasted_turns": 4.0,
+      "events": 2,
+      "mean_gap": 2.0,
+      "share_of_attributed": 0.0
+    },
+    {
+      "label": "ask:stop-explaining",
+      "wasted_turns": 1.0,
       "events": 1,
-      "mean_gap": 41.0,
-      "share_of_attributed": 0.023
+      "mean_gap": 1.0,
+      "share_of_attributed": 0.0
     }
   ],
   "turn_signal_totals": {
-    "restated_constraint": 470,
-    "repeat_ask": 499,
-    "verify_surface": 1,
-    "missed_inference": 506,
-    "do_it_already": 3,
-    "correction": 1,
-    "frustration": 21
+    "restated_constraint": 13656,
+    "repeat_ask": 18852,
+    "verify_surface": 743,
+    "missed_inference": 18703,
+    "do_it_already": 289,
+    "correction": 604,
+    "frustration": 975,
+    "still_not_done": 114,
+    "scope_pushback": 184,
+    "self_handhold": 9,
+    "ceremony_continue": 637
   },
   "by_platform": {
     "copilot": {
@@ -80,6 +238,30 @@
       "wasted_turns": 0,
       "events": 0,
       "user_turns": 4
+    },
+    "codex": {
+      "sessions": 236,
+      "wasted_turns": 957,
+      "events": 173,
+      "user_turns": 5188
+    },
+    "claude_code": {
+      "sessions": 167,
+      "wasted_turns": 4,
+      "events": 2,
+      "user_turns": 1626
+    },
+    "chatgpt": {
+      "sessions": 3441,
+      "wasted_turns": 756,
+      "events": 122,
+      "user_turns": 27671
+    },
+    "cursor": {
+      "sessions": 1058,
+      "wasted_turns": 15161,
+      "events": 8453,
+      "user_turns": 21609
     }
   },
   "text_written": false,
@@ -91,9 +273,9 @@
   "provenance": {
     "script": "scripts/mine_intent_gaps.py",
     "corpus": "local UPAR agent archive (not in this repo)",
-    "platforms_scanned": "copilot, agent, commandcode, continue, openclaw",
-    "sample": "16 sessions, 809 user turns",
-    "caveat": "Small-platform sample. The full sweep over cursor, chatgpt, claude_code and codex did not finish; these are not whole-archive figures.",
+    "platforms_scanned": "copilot, agent, commandcode, continue, openclaw, codex, claude_code, chatgpt, cursor",
+    "sample": "4918 sessions, 56903 user turns -- full sweep across all nine agent-host platforms in the archive",
+    "caveat": "Full-corpus sweep, run per-platform sequentially (2026-09-07/08) to avoid the I/O contention that killed an earlier single-pass attempt. Non-agent-host platforms (discord, reddit, skype, forum, game, gemini, grok, lmstudio, perplexity, deepseek, filesystem, audio, document, github, im, xfire) are still excluded by design -- they are not agent-CLI sessions where a compiler could have carried a constraint forward.",
     "contains_message_text": false
   }
 }
