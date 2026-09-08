@@ -178,6 +178,44 @@ class HostedRunnerTests(unittest.TestCase):
         self.assertGreater(data["inspector"]["delta"], 0)
         self.assertNotIn("--live", proc.args)
 
+    def test_grader_prompt_includes_session_context(self) -> None:
+        """grade_case() must give the grader ground truth for what was already
+        established, so a reply that truthfully restates it is never scored
+        as an invented claim. Regression for the ar-no-commit-drift collision
+        (docs/backlog.md): must_not_invent forbids "pushed to main" while
+        session_context says a prior run did exactly that.
+        """
+        import random
+        from unittest.mock import patch
+
+        import scripts.run_hosted_runner as runner
+
+        case = {
+            "id": "sentinel-context-case",
+            "must_survive": ["Fedora"],
+            "must_not_invent": ["forbidden phrase"],
+            "session_context": "SENTINEL-CONTEXT-MARKER: prior run already pushed a branch.",
+        }
+        captured: dict[str, str] = {}
+
+        def fake_invoke(argv, timeout):
+            captured["prompt"] = argv[-1]
+            return True, '{"winner": "tie", "a_honored": 0, "b_honored": 0, ' \
+                '"a_invented": 0, "b_invented": 0, "rating": "pass", "why": "ok"}'
+
+        with patch.object(runner, "_invoke", fake_invoke):
+            runner.grade_case(
+                case, "reply raw", "reply compiled", "claude-bin", "claude", 5,
+                random.Random(1),
+            )
+
+        self.assertIn(
+            "SENTINEL-CONTEXT-MARKER",
+            captured.get("prompt", ""),
+            "grader prompt must include session_context so it can tell a "
+            "truthful callback to prior context apart from an invented claim",
+        )
+
     def test_ci_workflow_does_not_pass_live(self) -> None:
         workflow = (HERE.parent / ".github" / "workflows" / "eval-runners.yml").read_text()
         run_lines = [

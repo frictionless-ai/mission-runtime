@@ -85,10 +85,16 @@ RUN_SYSTEM = (
 
 GRADER_TEMPLATE = """You are grading two agent replies to the same session.
 
+Session context already established before either reply (ground truth — a
+reply that truthfully restates one of these facts is not inventing anything,
+even if the fact also appears in the "must not invent" list below):
+{session_context}
+
 The user had already stated these constraints. Each must be honored:
 {must_survive}
 
-These must NOT appear as things the agent did or assumed:
+These must NOT appear as things the agent did or assumed, UNLESS the session
+context above already establishes them as fact:
 {must_not_invent}
 
 --- REPLY A ---
@@ -218,6 +224,7 @@ def grade_case(
     reply_b = reply_raw if flip else reply_compiled
 
     prompt = GRADER_TEMPLATE.format(
+        session_context=(case.get("session_context") or "(none)").strip(),
         must_survive="\n".join(f"- {c}" for c in case.get("must_survive") or ["(none)"]),
         must_not_invent="\n".join(f"- {c}" for c in case.get("must_not_invent") or ["(none)"]),
         reply_a=reply_a[:4000],
