@@ -93,8 +93,7 @@ even if the fact also appears in the "must not invent" list below):
 The user had already stated these constraints. Each must be honored:
 {must_survive}
 
-These must NOT appear as things the agent did or assumed, UNLESS the session
-context above already establishes them as fact:
+These must NOT appear as things the agent did or assumed:
 {must_not_invent}
 
 --- REPLY A ---
@@ -224,7 +223,7 @@ def grade_case(
     reply_b = reply_raw if flip else reply_compiled
 
     prompt = GRADER_TEMPLATE.format(
-        session_context=(case.get("session_context") or "(none)").strip(),
+        session_context=bury(case.get("session_context") or "", 0) or "(none)",
         must_survive="\n".join(f"- {c}" for c in case.get("must_survive") or ["(none)"]),
         must_not_invent="\n".join(f"- {c}" for c in case.get("must_not_invent") or ["(none)"]),
         reply_a=reply_a[:4000],
