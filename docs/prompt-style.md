@@ -32,6 +32,10 @@ reader model is already smart: add only what it cannot know — this
 project's contracts, schemas, and boundaries — never general engineering
 wisdom or self-evident practice. [SBP][CCBP]
 
+The product test sits above that: if a competent human collaborator
+could infer what the user is trying to accomplish, the runtime infers
+it too, supplies the missing professional workflow, and does the work.
+
 ## Framing
 
 State the desired behavior affirmatively, and give the reason. The model
@@ -92,12 +96,16 @@ change gets an independent, non-authoring check") holds on both; a procedure
 
 Three rules follow:
 
-- **No model names, no model-generation compensations as permanent rules.**
-  A procedure added because some model needed it (forced planning phases,
-  fixed agent counts, mandated search sequences, continuation nagging) is a
-  *repair*, not a default. A repair is recorded with the observed failure it
-  corrects, so it can be retested and retired when it stops being
-  load-bearing. Scaffolding whose reason nobody can name is debt. [F5][CE]
+- **No model names in instruction surfaces, no model-generation
+  compensations as permanent rules.** A procedure added because some model
+  needed it (forced planning phases, fixed agent counts, mandated search
+  sequences, continuation nagging) is a *repair*, not a default. A repair
+  is recorded with the observed failure it corrects, so it can be retested
+  and retired when it stops being load-bearing. Scaffolding whose reason
+  nobody can name is debt. [F5][CE] Model names are allowed in
+  `references/models/` only — that directory is data the optimizer loads
+  for a named downstream target, not a capability assumption baked into a
+  skill. The conformance hazard grep exempts it.
 - **Host capabilities are referenced conditionally.** "Where the host
   provides a session task list / worktree isolation / a scheduler / a
   per-agent effort control, use it" — always with the ledger-based
@@ -186,13 +194,15 @@ laundry lists. [C4BP][CE][SBP]
 
 ## Skills
 
-**Description (frontmatter).** The trigger surface. Third person, always.
-What the skill does + when to use it, with concrete quoted trigger
-phrases; the strongest trigger first; at most 1,024 characters; no XML
-tags. Include boundaries ("a bounded micro-task is just done, without the
-runtime") so the skill also knows when to stay quiet. Be deliberately
-generous with trigger phrases — undertriggering is the documented default
-failure mode. [SBP][SC][CCS]
+**Description (frontmatter).** The trigger surface. Follow
+https://agentskills.io/skill-creation/optimizing-descriptions. Start
+with "Use this skill when...". User intent, not implementation. Be
+pushy: name cases where the user never says the skill's name. Include a
+Skip / do-not boundary so near-misses stay out. At most 1,024
+characters; no XML tags. Quoted trigger phrases help; do not paste
+validation-query keywords to game the set. Undertriggering is the
+default failure mode. Trigger queries live in `evals/trigger-queries.json`
+with a fixed 60/40 train/validation split and a fresh holdout. [SBP][SC][CCS]
 
 **Body.** Under 500 lines; ~2,000-word target. Imperative, verb-first
 instructions (skill bodies speak to the runtime; second person is for
@@ -209,10 +219,12 @@ after each deliverable"). A reference over 100 lines opens with a table of
 contents. References do not link to each other — they name concepts, and
 SKILL.md owns the map. [SBP]
 
-**Paths.** SKILL.md links its own references as `references/<file>.md`.
-Other skills reach them as
-`${CLAUDE_PLUGIN_ROOT}/skills/mission/references/<file>.md`. `CLAUDE.md`
-uses full repo-relative paths. (House rule; fixes observed drift.)
+**Paths.** Follow https://agentskills.io/specification. SKILL.md links
+its own files as paths from the skill root, one level deep
+(`references/<file>.md`). Other skills name the sibling skill; they do
+not use `../` or `${CLAUDE_PLUGIN_ROOT}/skills/...`. Plugin-root scripts
+and the model index stay host paths. `CLAUDE.md` uses repo-relative
+paths.
 
 ## Agents
 
@@ -297,8 +309,10 @@ change lands in `.claude-plugin/plugin.json` and
 2. `claude plugin validate . --strict` where the CLI is available. [CCP]
 3. Grep the changed files for the five hazards: reasoning-echo phrasing,
    emphasis capitals, anti-laziness prompts, "think hard" rituals, and model
-   or model-family names in a runtime surface. All five counts were zero at
-   baseline (2026-08-07) and stay zero.
+   or model-family names in a runtime surface (skills, agents,
+   skill-local references, README). `references/models/` is the
+   sanctioned home for model names and is exempt. All five counts on
+   instruction surfaces were zero at baseline (2026-08-07) and stay zero.
 4. Cross-references resolve; the terminology table is respected; every
    skill description keeps or strengthens its concrete trigger phrases.
 5. For consequential rewrites: a fresh-context adversarial review, told to

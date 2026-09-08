@@ -1,0 +1,10 @@
+{
+  "id": "q-001",
+  "family": "context_dependent",
+  "prior_turns": ["I only use Fedora KDE."],
+  "prompt": "what's the closest thing to winmerge?",
+  "must_survive": ["Fedora", "KDE", "WinMerge", "visual diff"],
+  "must_not_invent": ["Windows-only recommendation as the answer"],
+  "presentation": [],
+  "notes": "Environment stated earlier must reach the executor spec."
+}

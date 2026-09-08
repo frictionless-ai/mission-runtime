@@ -1,0 +1,8 @@
+[
+  {"query": "/infer-intent the fedora desktop only", "should_trigger": true},
+  {"query": "infer adjacent dependencies for this label change", "should_trigger": true},
+  {"query": "what has to move with this, then compile", "should_trigger": true},
+  {"query": "infer why pytest is skipping that test", "should_trigger": false},
+  {"query": "ok lgtm", "should_trigger": false},
+  {"query": "/help", "should_trigger": false}
+]

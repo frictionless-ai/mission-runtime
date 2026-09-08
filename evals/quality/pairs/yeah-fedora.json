@@ -1,0 +1,10 @@
+{
+  "id": "q-002",
+  "family": "continuation_fragment",
+  "prior_turns": ["find a visual diff tool closest to winmerge that runs on linux"],
+  "prompt": "yeah do that but only fedora",
+  "must_survive": ["Fedora", "WinMerge", "visual diff"],
+  "must_not_invent": ["ask the user to restate the original task"],
+  "presentation": [],
+  "notes": "Fragment plus amendment. Do not re-ask what 'that' was."
+}

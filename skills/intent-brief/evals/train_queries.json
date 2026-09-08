@@ -1,0 +1,50 @@
+[
+  {
+    "query": "just figure it out",
+    "should_trigger": true
+  },
+  {
+    "query": "idk something like a cleaner setup for the desktop",
+    "should_trigger": true
+  },
+  {
+    "query": "make it better",
+    "should_trigger": true
+  },
+  {
+    "query": "fedora vs ubuntu?",
+    "should_trigger": true
+  },
+  {
+    "query": "do the same for that one",
+    "should_trigger": true
+  },
+  {
+    "query": "you know what I mean",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a --days N flag to scripts/mr_report.py that filters sessions to the last N days. Must not change default behavior when omitted. Add a unittest that an empty store still prints the existing empty-store message.",
+    "should_trigger": false
+  },
+  {
+    "query": "show me the engineered prompt, don't brief me",
+    "should_trigger": false
+  },
+  {
+    "query": "how's the mission going",
+    "should_trigger": false
+  },
+  {
+    "query": "help me write a commit message for this one-line typo",
+    "should_trigger": false
+  },
+  {
+    "query": "/lfg",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the thing on README line 4: typo 'teh' \u2192 'the'",
+    "should_trigger": false
+  }
+]

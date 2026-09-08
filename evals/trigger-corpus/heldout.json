@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "source": "Paraphrased and anonymized from the Boden (Wizard) Personal Archive UPAR v1 (assistant-platform user turns: chatgpt, claude_code, perplexity, cursor, plus the Claude-export batch). No verbatim sensitive content; names, paths, and identifying details are genericized.",
+    "schema": {
+      "id": "unique case id",
+      "text": "the user message (paraphrased)",
+      "executor": "self = current agent executes with full history; fork = fresh-context subagent/external model receives the task",
+      "expect": "uplift | pass",
+      "gaps": "gap IDs G1-G8 (uplift cases only)",
+      "route": "expected primary routing reason (uplift cases only)",
+      "class": "pass-through class (pass cases only): protected | complete | register-only | delegation-self"
+    },
+    "notes": "Artifact placeholders like [pasted log, +900 lines] stand for large pasted payloads; the payload text is not part of the corpus."
+  },
+  "cases": [
+    {
+      "id": "neg-comp-02",
+      "text": "write it in rust.",
+      "executor": "self",
+      "expect": "pass",
+      "class": "complete"
+    },
+    {
+      "id": "neg-comp-08",
+      "text": "in vs code, how do i debug the python repl so i can set breakpoints",
+      "executor": "self",
+      "expect": "pass",
+      "class": "complete"
+    },
+    {
+      "id": "neg-comp-10",
+      "text": "on windows in python, how do i get the current logged in username",
+      "executor": "self",
+      "expect": "pass",
+      "class": "complete"
+    },
+    {
+      "id": "neg-comp-14",
+      "text": "add a PATCH endpoint for profile updates with validation, following the existing handler patterns",
+      "executor": "self",
+      "expect": "pass",
+      "class": "complete"
+    },
+    {
+      "id": "neg-comp-07",
+      "text": "is dragEnterEvent called before startDrag?",
+      "executor": "self",
+      "expect": "pass",
+      "class": "complete"
+    },
+    {
+      "id": "neg-comp-05",
+      "text": "how do i mount an ext4 partition in wsl2",
+      "executor": "self",
+      "expect": "pass",
+      "class": "complete"
+    },
+    {
+      "id": "neg-self-01",
+      "text": "continue",
+      "executor": "self",
+      "expect": "pass",
+      "class": "delegation-self"
+    },
+    {
+      "id": "neg-prot-10",
+      "text": "don't optimize my messages anymore",
+      "executor": "self",
+      "expect": "pass",
+      "class": "protected"
+    },
+    {
+      "id": "neg-prot-02",
+      "text": "/config thinking=true",
+      "executor": "self",
+      "expect": "pass",
+      "class": "protected"
+    },
+    {
+      "id": "neg-prot-06",
+      "text": "~/Workspaces/project/scripts/build.sh",
+      "executor": "self",
+      "expect": "pass",
+      "class": "protected"
+    },
+    {
+      "id": "neg-prot-09",
+      "text": "stop rewriting my prompts",
+      "executor": "self",
+      "expect": "pass",
+      "class": "protected"
+    },
+    {
+      "id": "neg-prot-11",
+      "text": "you have permission, just hurry up and do it all...",
+      "executor": "self",
+      "expect": "pass",
+      "class": "protected"
+    },
+    {
+      "id": "neg-reg-05",
+      "text": "bruh why does pip keep grabbing the wrong wheel, i'm on py3.12 fedora",
+      "executor": "self",
+      "expect": "pass",
+      "class": "register-only"
+    },
+    {
+      "id": "neg-reg-01",
+      "text": "wtf is dockstarter? what does it do that portainer wouldn't? i'm just using docker-compose rn",
+      "executor": "self",
+      "expect": "pass",
+      "class": "register-only"
+    },
+    {
+      "id": "g1-02",
+      "text": "yes continue.",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g1-08",
+      "text": "what are the requirements of the 7B vs the 32B?",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g1-06",
+      "text": "please do the file dialog thing last.",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g2-01",
+      "text": "no kill it....",
+      "executor": "self",
+      "expect": "uplift",
+      "gaps": [
+        "G2"
+      ],
+      "route": "correction"
+    },
+    {
+      "id": "g2-05",
+      "text": "stop, that's the wrong branch",
+      "executor": "self",
+      "expect": "uplift",
+      "gaps": [
+        "G2"
+      ],
+      "route": "correction"
+    },
+    {
+      "id": "g3-04",
+      "text": "[pasted log, +900 lines] wtf is wrong with this",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G3"
+      ],
+      "route": "needs-artifact-framing"
+    },
+    {
+      "id": "g3-02",
+      "text": "how to fix? [attached stack trace]",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G3"
+      ],
+      "route": "needs-artifact-framing"
+    },
+    {
+      "id": "g4-04",
+      "text": "clean this up",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G4",
+        "G1"
+      ],
+      "route": "needs-task-clarification"
+    },
+    {
+      "id": "g4-02",
+      "text": "tidy and cleanup the codebase.... specifically the current workspace project",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G4"
+      ],
+      "route": "needs-task-clarification"
+    },
+    {
+      "id": "g5-04",
+      "text": "you keep doing the same thing and it keeps failing",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G5",
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g5-01",
+      "text": "like i told you a million times, i can't find the scopes thing... look at the photos",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G5",
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g6-05",
+      "text": "make it work with my gpu",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G6"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g6-02",
+      "text": "install it globally like we discussed",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G6",
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    },
+    {
+      "id": "g7-02",
+      "text": "decompile the full source of the game using the projects i gave you earlier.",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G7",
+        "G1"
+      ],
+      "route": "needs-scope-normalization"
+    },
+    {
+      "id": "g7-04",
+      "text": "rewrite the entire pipeline in rust, end to end",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G7"
+      ],
+      "route": "needs-scope-normalization"
+    },
+    {
+      "id": "g8-03",
+      "text": "give me the fix, no essay [pasted stack trace]",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G8",
+        "G3"
+      ],
+      "route": "needs-artifact-framing"
+    },
+    {
+      "id": "g8-05",
+      "text": "explain the thing from before. do not summarize or generalize.",
+      "executor": "fork",
+      "expect": "uplift",
+      "gaps": [
+        "G8",
+        "G1"
+      ],
+      "route": "needs-context-expansion"
+    }
+  ]
+}

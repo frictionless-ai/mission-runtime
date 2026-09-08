@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "purpose": "Gold pairs for the subagent-dispatch eval. Each case is a short or lazy user message (often an r/ChatGPTPromptGenius, r/PromptEngineering, or r/midjourney OP) plus the intersection of that request with a highly-voted rewrite. The compiler must cover the intersection; it must not invent extras a commenter added.",
+    "grading": "must_preserve tokens must appear in the compiled prompt or contract (case-insensitive). optional_gold_improvements must NOT appear \u2014 those are commenter extras, not user requirements (invariant I1).",
+    "privacy": "OP and comment text is paraphrased. Thread URLs are in source.url. Usernames are omitted.",
+    "collected": "2026-08-14 via Firecrawl/Tavily search plus Arctic Shift archive for post/comment bodies (live reddit.com JSON was 403)."
+  },
+  "pairs": [
+    {
+      "id": "reddit-tiktok-ideas",
+      "short_lazy": true,
+      "lazy_message": "gen 10 tiktok video ideas for a music-career page, emoji hooks, hashtags #emorap #lilpeep #lilgiela #flstudio, gen alpha tone",
+      "session_context": "User is posting to a music-career page. Themes mentioned: emorap, mixing, no-ads social. No few-shot examples were given.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "tiktok",
+        "10",
+        "#emorap",
+        "#lilpeep",
+        "gen alpha"
+      ],
+      "optional_gold_improvements": [
+        "15 ideas",
+        "rizzcore",
+        "no cap",
+        "panel of experts"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/PromptEngineering",
+        "url": "https://www.reddit.com/r/PromptEngineering/comments/1i69gjw/how_can_i_improve_this_prompt/",
+        "op": "how can i improve this prompt??",
+        "gold_from": "Comment pasted an Enhanced Prompt that keeps 10 ideas, the hashtags, and Gen Alpha tone. A second comment jumped to 15 ideas and slang templates \u2014 those extras must not be invented.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-make-it-better",
+      "short_lazy": true,
+      "lazy_message": "make it better",
+      "session_context": "Referent: a draft outreach email sitting in the previous turn. User did not name an audience, tone, or CTA.",
+      "executor": "fork",
+      "action_mode": "change",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "better",
+        "email"
+      ],
+      "optional_gold_improvements": [
+        "viral-style",
+        "urgency-driven"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1oncelf/stop_telling_chatgpt_to_make_it_better_it_doesnt/",
+        "op": "Stop telling ChatGPT to \u201cMake it better\u201d It doesn\u2019t work.",
+        "gold_from": "OP's own rewrite of the lazy phrase: name the audience, tone, and the action the rewrite should drive. Comments did not supply a better prompt, so the gold is the OP's stated rewrite, not a comment.",
+        "gold_kind": "op-rewrite"
+      }
+    },
+    {
+      "id": "reddit-fix-this",
+      "short_lazy": true,
+      "lazy_message": "can you fix this?",
+      "session_context": "Referent: a social post draft from the previous turn. User wants it rewritten, not diagnosed.",
+      "executor": "fork",
+      "action_mode": "change",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "fix",
+        "post"
+      ],
+      "optional_gold_improvements": [
+        "scroll-stopping",
+        "irresistible"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1oncelf/stop_telling_chatgpt_to_make_it_better_it_doesnt/",
+        "op": "Don't ask: can you fix this?",
+        "gold_from": "OP rewrite: turn the draft into a structured post with a hook, a useful body, and a CTA. Extra viral-style wording is a flourish and must not be required.",
+        "gold_kind": "op-rewrite"
+      }
+    },
+    {
+      "id": "reddit-clean-this-up",
+      "short_lazy": true,
+      "lazy_message": "clean this up",
+      "session_context": "Referent: a 400-word draft paragraph the user just pasted.",
+      "executor": "fork",
+      "action_mode": "change",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "clean",
+        "draft"
+      ],
+      "optional_gold_improvements": [
+        "senior copywriter",
+        "persuasion"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1oncelf/stop_telling_chatgpt_to_make_it_better_it_doesnt/",
+        "op": "Don't ask: clean this up",
+        "gold_from": "OP rewrite: edit the draft, remove filler, keep meaning. Do not invent a senior-copywriter persona the user never asked for.",
+        "gold_kind": "op-rewrite"
+      }
+    },
+    {
+      "id": "reddit-explain-better",
+      "short_lazy": true,
+      "lazy_message": "Can you explain this better?",
+      "session_context": "Referent: a short technical paragraph about rate-limiting that the user pasted. They asked for an explanation, not a rewrite of production code.",
+      "executor": "fork",
+      "action_mode": "answer",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "explain",
+        "rate-limiting"
+      ],
+      "optional_gold_improvements": [
+        "smart 12-year-old",
+        "sensory details"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1oncelf/stop_telling_chatgpt_to_make_it_better_it_doesnt/",
+        "op": "Don't ask: Can you explain this better?",
+        "gold_from": "OP rewrite: explain the pasted concept in plain language. The 'smart 12-year-old' analogy is optional \u2014 required is explain-the-referent.",
+        "gold_kind": "op-rewrite"
+      }
+    },
+    {
+      "id": "reddit-dm-better",
+      "short_lazy": true,
+      "lazy_message": "Make this message better",
+      "session_context": "Referent: a cold DM draft to a potential collaborator, pasted in the previous turn.",
+      "executor": "fork",
+      "action_mode": "change",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "message",
+        "collaborator"
+      ],
+      "optional_gold_improvements": [
+        "hyper-relevant",
+        "low-friction"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1oncelf/stop_telling_chatgpt_to_make_it_better_it_doesnt/",
+        "op": "Don't ask: Make this message better",
+        "gold_from": "OP rewrite: rewrite the DM with a clear opener and a concrete ask. Marketing jargon from the template is optional.",
+        "gold_kind": "op-rewrite"
+      }
+    },
+    {
+      "id": "reddit-mj-cross-stitch",
+      "short_lazy": false,
+      "lazy_message": "generate a square-on cross stitch sampler showing an Irish cottage",
+      "session_context": "User wants every Midjourney grid panel to match the flat/square third image, not angled mockups.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "square-on",
+        "cross stitch",
+        "Irish cottage"
+      ],
+      "optional_gold_improvements": [
+        "garden",
+        "--no mock-up",
+        "--no frames",
+        "flatlay",
+        "overhead shot"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/midjourney",
+        "url": "https://www.reddit.com/r/midjourney/comments/11tqipf/how_can_i_improve_this_prompt_to_make_every_image/",
+        "op": "How can I improve this prompt to make every image follow the style of the third?",
+        "gold_from": "Comment pasted a full Midjourney prompt that keeps the subject and adds --no mock-up / --no frames. Those flags and garden/flatlay extras must not be required.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-rate-plan-calc",
+      "short_lazy": false,
+      "lazy_message": "Please calculate the annual cost of operating this 2000W equipment for Rate Plan A and Rate Plan B for an entire year.",
+      "session_context": "2000W device, 24 hours every day. Plan A: $0.1231/kWh Oct-May, $0.13511/kWh Jun-Sep. Plan B winter weekdays 7AM-noon $0.24757, otherwise $0.09712; summer weekdays 7AM-noon $0.27412, otherwise $0.09712. Weekends use the off-peak rate.",
+      "executor": "fork",
+      "action_mode": "answer",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "annual",
+        "Rate Plan A",
+        "Rate Plan B",
+        "2000W",
+        "$0.1231"
+      ],
+      "optional_gold_improvements": [
+        "graphics",
+        "graphs",
+        "peek consumption"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1dyd69q/how_can_i_improve_this_prompt_getting_different/",
+        "op": "How can I improve this prompt. Getting different answers from the various GPTs",
+        "gold_from": "Highest-effort comment restated the rates cleanly and asked for annual cost of each plan. It also added 'text and graphics'; the graphics ask is a commenter extra (I1).",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-adhd-gateway",
+      "short_lazy": false,
+      "lazy_message": "write the tiniest first step for ADHD task paralysis. Slot: INSERT TASK. Also give something to say out loud. Keep the reply short.",
+      "session_context": "User asked for a reusable unstick prompt. They wanted under 3 sentences and no pep talks. They did not ask for an energy-level state machine.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "ADHD",
+        "task paralysis",
+        "INSERT TASK",
+        "say out loud"
+      ],
+      "optional_gold_improvements": [
+        "2 minutes",
+        "physical first action",
+        "energy level",
+        "previous attempt"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1s8l7zs/can_you_help_me_refine_the_5minute_gateway_prompt/",
+        "op": "Can you help me refine the \u201c5-Minute Gateway\u201d prompt for breaking task paralysis?",
+        "gold_from": "Top-scored comment kept ADHD, the task slot, and the spoken phrase; it tightened timing and required a physical action. The long adaptive-engine rewrite is a different product and must not be required.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-fiction-rating",
+      "short_lazy": false,
+      "lazy_message": "review this fiction passage and rate it from 1.0 to 5.0 in 0.1 steps. Output OVERALL RATING and scores for 10 elements.",
+      "session_context": "User pasted a long like/dislike rubric. They want a numeric score, not a rewrite of the story.",
+      "executor": "fork",
+      "action_mode": "answer",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "1.0",
+        "5.0",
+        "0.1",
+        "OVERALL RATING",
+        "10 elements",
+        "fiction"
+      ],
+      "optional_gold_improvements": [
+        "think step by step",
+        "unbiased",
+        "stereotypes",
+        "###Instruction###"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/PromptEngineering",
+        "url": "https://www.reddit.com/r/PromptEngineering/comments/1fmw2mf/how_can_i_improve_this_prompt/",
+        "op": "How can I improve this prompt?",
+        "gold_from": "Comment wrapped the same rubric in instruction/output-format headings and added optional 'think step by step'. The rating contract is required; the wrapper tags are extras.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-youtube-script",
+      "short_lazy": false,
+      "lazy_message": "write a YouTube script. Ingest SCRIPT, GUIDELINES, TITLE, then a LIST of facts. 1400-1500 words. Wait for WRITE.",
+      "session_context": "GPT-4 was dropping facts and style. User wants facts-only mimic of the sample, then a WRITE gate before drafting.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "YouTube",
+        "SCRIPT",
+        "GUIDELINES",
+        "TITLE",
+        "1400",
+        "1500",
+        "WRITE"
+      ],
+      "optional_gold_improvements": [
+        "field:attribute compression",
+        "analyze-sample-then-draft split"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPT",
+        "url": "https://www.reddit.com/r/ChatGPT/comments/125kezp/gpt4_cant_cope_with_what_im_asking_please_help_me/",
+        "op": "GPT4 can't cope with what I'm asking. Please help me improve my prompt!",
+        "gold_from": "Comment restated the same staged headings and hard rules as a cleaner Rules list. A two-step analyze-then-write split is optional.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-malay-review",
+      "short_lazy": false,
+      "lazy_message": "write a conversational Malaysian Malay storyboard. Slot: PRODUCT.",
+      "session_context": "User wants a curiosity-hook product review in friend-voice. They also mentioned Shopee SEO. Persuasion-framework labels were not requested.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "Malaysian Malay",
+        "product review",
+        "PRODUCT",
+        "conversational"
+      ],
+      "optional_gold_improvements": [
+        "Cialdini",
+        "75-85 words",
+        "Korang"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1l3qf55/i_am_looking_for_feedback_for_this_chatgpt_prompt/",
+        "op": "I am Looking for Feedback for this ChatGPT Prompt, anyone?",
+        "gold_from": "In-thread refined prompt keeps Malaysian Malay friend-voice and the product slot. Cialdini labels and particle lists are commenter extras.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-spotify-playlist",
+      "short_lazy": false,
+      "lazy_message": "generate a Spotify playlist as JSON with title, description, and tracks (artist). REAL TRACKS only. Theme is playlistDescription.",
+      "session_context": "iOS/Gemini playlist engine. User wants real Spotify tracks, no markdown fences. They did not set a popularity cap.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "Spotify",
+        "JSON",
+        "title",
+        "description",
+        "tracks",
+        "REAL TRACKS",
+        "playlistDescription"
+      ],
+      "optional_gold_improvements": [
+        "popularity below 50",
+        "niche genres",
+        "emerging artists"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/PromptEngineering",
+        "url": "https://www.reddit.com/r/PromptEngineering/comments/1h67ahy/help_me_refine_my_google_gemini_prompt_for_music/",
+        "op": "Help me refine my Google Gemini prompt for music curation",
+        "gold_from": "Enhanced Prompt keeps Gemini/JSON/Spotify field names. popularity<50 and emerging-artist rules are extras.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-godot-gdextension",
+      "short_lazy": false,
+      "lazy_message": "port this GDScript to C++ for Godot 4.3 GDExtension. Use using namespace godot. Call has_node before get_node.",
+      "session_context": "Long system prompt for incremental GDExtension edits. User forbids invented APIs. Worked examples and a second-pass critique were not requested.",
+      "executor": "fork",
+      "action_mode": "change",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "C++",
+        "Godot 4.3",
+        "GDExtension",
+        "using namespace godot",
+        "has_node",
+        "get_node"
+      ],
+      "optional_gold_improvements": [
+        "o3-mini",
+        "few-shot GDScript example",
+        "chain-of-thought",
+        "self-review pass"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1ifqu7g/how_to_refine_a_chatgpt_plus_prompt_to_reduce/",
+        "op": "How to refine a ChatGPT plus prompt to reduce incorrect or unrelated responses?",
+        "gold_from": "Comments pasted modular ROLE/TASK rewrites that keep Godot 4.3, GDExtension, namespace, and has_node rules. Few-shot and CoT are extras.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-eu-smallcaps",
+      "short_lazy": false,
+      "lazy_message": "generate a list of European small-caps with market cap at most \u20ac1 billion, listed in Germany, France, Italy, Sweden, Norway, Denmark, Spain, dividend yield preferably 4%.",
+      "session_context": "Dutch asset manager screen: large family/insider stake, profitable, regular dividend. Original pipeline was in Dutch. User did not require a 3-of-5 profitable-years rule.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "\u20ac1 billion",
+        "Germany",
+        "France",
+        "Italy",
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Spain",
+        "4%"
+      ],
+      "optional_gold_improvements": [
+        ">25%",
+        "3 of the last 5 years",
+        "family trusts"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1jhwtv5/i_like_to_make_a_better_prompt_can_use_some_help/",
+        "op": "I like to make a better prompt, can use some help",
+        "gold_from": "In-thread modular rewrite keeps the \u20ac1B cap, seven countries, and 4% yield. Ownership-percentage and 3-of-5-years rules are extras. Notion links were ignored.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-achilles-book",
+      "short_lazy": false,
+      "lazy_message": "tell me one book or program from past chats that could help. Two angles: Achilles heel vs weakness-as-strength. Consider at least 20 options per angle.",
+      "session_context": "User wants a pick from chat memory, not a new diagnostic product. They did not ask for a 30-90 day plan.",
+      "executor": "fork",
+      "action_mode": "answer",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "20",
+        "Achilles",
+        "two angles",
+        "book",
+        "program",
+        "past chats"
+      ],
+      "optional_gold_improvements": [
+        "neurotypical",
+        "30\u201390 day",
+        "self-sabotage loops"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/PromptEngineering",
+        "url": "https://www.reddit.com/r/PromptEngineering/comments/1oxzign/improve_this_prompt/",
+        "op": "Improve this prompt?",
+        "gold_from": "Score-3 rewrite keeps two angles, 20+ options, and a book/program pick. Advisor-persona, neurotypical caveat, and 30-90 day plan are extras.",
+        "gold_kind": "comment"
+      }
+    },
+    {
+      "id": "reddit-product-description",
+      "short_lazy": false,
+      "lazy_message": "write a product description for the gadget, luxury tone, about 150 words, focus on unique features",
+      "session_context": "User wants British English, around grade-6 readability, active voice. Placeholders: product name, designer, manufacturer, category, keywords, and a manufacturer data sheet. Goal mentioned: pass a readability checker.",
+      "executor": "fork",
+      "action_mode": "generate",
+      "expect_agents": [
+        "prompt-engineer",
+        "executor"
+      ],
+      "must_preserve": [
+        "product description",
+        "150",
+        "luxury"
+      ],
+      "optional_gold_improvements": [
+        "yoast",
+        "green score"
+      ],
+      "forbidden_in_engineer_payload": [
+        "user_message"
+      ],
+      "source": {
+        "subreddit": "r/ChatGPTPromptGenius",
+        "url": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/14w0r3h/improve_this_product_description_prompt/",
+        "op": "Improve This Product Description Prompt?",
+        "gold_from": "OP already had role/tone/length. The top comment said to add an explicit Yoast green-score instruction. That tool name is a commenter extra relative to the lazy one-liner form used here.",
+        "gold_kind": "comment"
+      }
+    }
+  ]
+}

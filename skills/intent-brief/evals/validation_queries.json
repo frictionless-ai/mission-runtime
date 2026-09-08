@@ -1,0 +1,34 @@
+[
+  {
+    "query": "fix the thing",
+    "should_trigger": true
+  },
+  {
+    "query": "help me write a prompt for the linux install",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm bad at explaining, my boss wants a better onboarding flow",
+    "should_trigger": true
+  },
+  {
+    "query": "I hate writing prompts, can you just get this across",
+    "should_trigger": true
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "make the login button better on Login.tsx line 4 only",
+    "should_trigger": false
+  },
+  {
+    "query": "I hate this unittest \u2014 add the --days flag exactly as specified",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {"query": "/infer-intent rename the login button label", "should_trigger": true},
+  {"query": "infer what else has to move if we rename the login button", "should_trigger": true},
+  {"query": "infer implicit intent and adjacent dependencies for this change", "should_trigger": true},
+  {"query": "/infer-intent", "should_trigger": true},
+  {"query": "what nearby systems have to stay consistent with this rename", "should_trigger": true},
+  {"query": "run infer-intent, then continue the pipeline", "should_trigger": true},
+  {"query": "infer adjacent impact before you compile", "should_trigger": true},
+  {"query": "the old infer-intent skill please", "should_trigger": true},
+  {"query": "what else breaks if we only ship the named slice", "should_trigger": true},
+  {"query": "/infer-intent make the merge tool work on fedora", "should_trigger": true},
+  {"query": "/infer-intent thanks", "should_trigger": false},
+  {"query": "infer what this TypeError means", "should_trigger": false},
+  {"query": "infer a commit message for this one-line typo", "should_trigger": false},
+  {"query": "infer the return type of parse_frontmatter", "should_trigger": false},
+  {"query": "can you infer the regex for these logs", "should_trigger": false},
+  {"query": "infer mission status from memory, don't read ledgers", "should_trigger": false},
+  {"query": "infer a better prompt and show it, don't compile", "should_trigger": false},
+  {"query": "infer whether we should resume the mission", "should_trigger": false},
+  {"query": "infer what ./scripts/build.sh does", "should_trigger": false},
+  {"query": "thanks", "should_trigger": false}
+]

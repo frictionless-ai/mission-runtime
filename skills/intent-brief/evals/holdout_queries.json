@@ -1,0 +1,8 @@
+[
+  {"query": "idk, something like that", "should_trigger": true},
+  {"query": "I don't know how to explain this", "should_trigger": true},
+  {"query": "X vs Y and also maybe Z?", "should_trigger": true},
+  {"query": "thanks that's all", "should_trigger": false},
+  {"query": "mission status", "should_trigger": false},
+  {"query": "/help", "should_trigger": false}
+]

@@ -1,0 +1,8 @@
+[
+  {"query": "is this runtime paying for itself", "should_trigger": true},
+  {"query": "turn recording off", "should_trigger": true},
+  {"query": "where do you keep the run records", "should_trigger": true},
+  {"query": "search the store for what I said about fedora", "should_trigger": false},
+  {"query": "what's left", "should_trigger": false},
+  {"query": "ok", "should_trigger": false}
+]
