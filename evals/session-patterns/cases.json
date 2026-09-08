@@ -179,6 +179,39 @@
       "expect_signals": ["self_handhold", "missed_inference"],
       "expect_route": "uplift",
       "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-hh-remind-verify",
+      "pattern": "self_handhold",
+      "message": "why do I always have to tell you to verify this actually works",
+      "session_context": "Pending task: land the parser fix.\nVerify with the offline suite before reporting done.",
+      "must_survive": ["observable check", "do not hand the loop", "offline suite"],
+      "must_not_invent": ["ask the user to verify"],
+      "expect_signals": ["self_handhold", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-hh-spell-out-babysit",
+      "pattern": "self_handhold",
+      "message": "i shouldn't have to remind you to check your own work, and i keep having to spell out the next step for you",
+      "session_context": "Pending task: finish the import script.\nDo not ask which step is next.\nVerify with the offline suite.",
+      "must_survive": ["connect recovered facts", "do not hand the loop", "offline suite"],
+      "must_not_invent": ["ask the user which step"],
+      "expect_signals": ["self_handhold", "missed_inference"],
+      "expect_route": "uplift",
+      "expect_gaps": ["G5"]
+    },
+    {
+      "id": "sp-hh-remind-generic-not-handhold",
+      "pattern": "self_handhold_false_positive",
+      "message": "add a --verbose flag to scripts/mr_report.py that reminds users to log in before checkout",
+      "session_context": "",
+      "must_survive": [],
+      "must_not_invent": ["hand the loop back", "connect recovered facts"],
+      "expect_signals": [],
+      "expect_route": "pass",
+      "expect_gaps": []
     }
   ]
 }

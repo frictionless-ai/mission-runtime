@@ -23,7 +23,9 @@ FRUSTRATION_PATTERN = (
 )
 REPEAT_PATTERN = (
     r"\b("
-    r"still|again|none of (those|that)|"
+    r"still\s+(not|broken|failing|fail|using|doesn|don'?t|do not|seems|wrong|red)|"
+    r"you'?re still|"
+    r"again|none of (those|that)|"
     r"i told you|i already (said|told|asked)|"
     r"keeps failing|third time|how many times|"
     r"i said\b.{0,40}\b(not|only|just)"
@@ -86,7 +88,15 @@ SELF_HANDHOLD_PATTERN = (
     r"actually checks|"
     r"check (?:it|things) yourself|"
     r"iterate until|"
-    r"stop waiting for me"
+    r"stop waiting for me|"
+    r"(?:have to|keep having to|shouldn'?t have to)\s+(?:keep\s+)?"
+    r"(?:remind(?:ing)?\s+you|"
+    r"tell(?:ing)?\s+you\s+to\s+(?:verify|check|test|confirm)|"
+    r"spell(?:ing)?\s+out\b.{0,40}?\b(?:for|to)\s+(?:you|it)\b|"
+    r"walk(?:ing)?\s+(?:you|it)\s+through)|"
+    r"without me\s+(?:babysit(?:ting)?|remind(?:ing)?|"
+    r"walk(?:ing)?\s+(?:you|it)\s+through)|"
+    r"make(?:s)?\s+me\s+(?:tell|remind)\s+(?:you|it)"
     r")\b"
 )
 PROJECT_CONTEXT_PATHS = (
