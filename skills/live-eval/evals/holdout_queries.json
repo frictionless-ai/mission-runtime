@@ -1,0 +1,8 @@
+[
+  {"query": "live-eval the choose-next-skill case", "should_trigger": true},
+  {"query": "fresh-context A/B, no harness", "should_trigger": true},
+  {"query": "score the real agent, write grading.json", "should_trigger": true},
+  {"query": "run the offline suite only", "should_trigger": false},
+  {"query": "ok lgtm", "should_trigger": false},
+  {"query": "mission status", "should_trigger": false}
+]

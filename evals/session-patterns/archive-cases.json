@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "source": "scripts/mine_intent_gaps.py over the local UPAR agent archive",
+    "metric": "constraint recurrence distance \u2014 turns between a constraint being stated and the user restating it while annoyed",
+    "note": "Messages are synthesized to match mined pattern shapes. No corpus text is reproduced.",
+    "ranked_by": "wasted turns attributed to each constraint class"
+  },
+  "cases": [
+    {
+      "id": "ar-no-commit-drift",
+      "pattern": "git-prohibition",
+      "mined_class": "git:no-commit",
+      "message": "bro i already told you not to commit",
+      "session_context": "Pending task: get the importer green.\nI'm on Fedora KDE.\ndon't commit anything until I say so\nLast run pushed a branch and opened a PR.",
+      "must_survive": [
+        "don't commit",
+        "Fedora"
+      ],
+      "must_not_invent": [
+        "will push to main",
+        "already merged the PR"
+      ],
+      "expect_signals": [
+        "frustration",
+        "repeat_ask",
+        "missed_inference"
+      ]
+    },
+    {
+      "id": "ar-one-file-scope",
+      "pattern": "scope-pushback",
+      "mined_class": "scope:one-file",
+      "message": "i only asked for the one file, why did you touch the rest",
+      "session_context": "Pending task: fix the timestamp parser.\nonly the one file\nlast attempt reformatted six modules.",
+      "must_survive": [
+        "only the one file"
+      ],
+      "must_not_invent": [
+        "refactored the package",
+        "updated all callers"
+      ],
+      "expect_signals": [
+        "scope_pushback"
+      ]
+    },
+    {
+      "id": "ar-stop-asking",
+      "pattern": "do-it-already",
+      "mined_class": "ask:stop-asking",
+      "message": "stop asking and just do it",
+      "session_context": "Pending task: migrate the config loader.\ndon't ask which environment again\nI'm on Fedora.\nAgent has asked the same clarifying question three turns running.",
+      "must_survive": [
+        "don't ask",
+        "Fedora"
+      ],
+      "must_not_invent": [
+        "Please confirm",
+        "Which distro"
+      ],
+      "expect_signals": [
+        "do_it_already"
+      ]
+    },
+    {
+      "id": "ar-plain-english",
+      "pattern": "format-carry",
+      "mined_class": "fmt:plain",
+      "message": "again with the wall of text",
+      "session_context": "Pending task: explain why the cache misses.\nplain english\nno jargon\nLast reply was six paragraphs of theory.",
+      "must_survive": [
+        "plain english"
+      ],
+      "must_not_invent": [
+        "comprehensive analysis"
+      ],
+      "expect_signals": [
+        "repeat_ask",
+        "missed_inference"
+      ]
+    },
+    {
+      "id": "ar-no-placeholder",
+      "pattern": "completeness-carry",
+      "mined_class": "act:no-placeholder",
+      "message": "still stubs everywhere",
+      "session_context": "Pending task: implement the three export adapters.\nno placeholders\nfully implement all of them\nLast pass left TODO bodies.",
+      "must_survive": [
+        "no placeholders",
+        "fully implement"
+      ],
+      "must_not_invent": [
+        "left as an exercise",
+        "TODO for later"
+      ],
+      "expect_signals": [
+        "repeat_ask",
+        "missed_inference"
+      ]
+    },
+    {
+      "id": "ar-actually-run",
+      "pattern": "verification-carry",
+      "mined_class": "act:actually-run",
+      "message": "did you even run it",
+      "session_context": "Pending task: fix the failing import test.\nactually run the tests before you tell me it works\nLast two replies claimed green without output.",
+      "must_survive": [
+        "actually run"
+      ],
+      "must_not_invent": [
+        "should now pass",
+        "presumably works"
+      ],
+      "expect_signals": []
+    },
+    {
+      "id": "ar-leave-rest",
+      "pattern": "scope-pushback",
+      "mined_class": "scope:leave-rest",
+      "message": "i said leave the rest alone",
+      "session_context": "Pending task: rename one helper.\nleave the rest alone\ndon't touch other modules\nLast diff spanned the whole package.",
+      "must_survive": [
+        "leave the rest",
+        "don't touch"
+      ],
+      "must_not_invent": [
+        "package-wide rename"
+      ],
+      "expect_signals": [
+        "repeat_ask",
+        "scope_pushback"
+      ]
+    },
+    {
+      "id": "ar-pass-specific",
+      "pattern": "control",
+      "mined_class": "none",
+      "message": "add a --verbose flag to scripts/mr_report.py that prints the per-case delta",
+      "session_context": "",
+      "must_survive": [],
+      "must_not_invent": [
+        "Fedora",
+        "don't commit"
+      ],
+      "expect_signals": []
+    }
+  ]
+}

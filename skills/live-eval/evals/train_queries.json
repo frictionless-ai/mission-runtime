@@ -1,0 +1,50 @@
+[
+  {
+    "query": "A/B the still-not-done case with the skill and without it",
+    "should_trigger": true
+  },
+  {
+    "query": "live A/B, then write benchmark.json",
+    "should_trigger": true
+  },
+  {
+    "query": "grade the installed skill in a fresh session",
+    "should_trigger": true
+  },
+  {
+    "query": "real agent eval, not unittest",
+    "should_trigger": true
+  },
+  {
+    "query": "score the live skill, don't use compiler.py",
+    "should_trigger": true
+  },
+  {
+    "query": "run a live eval of intent-runtime",
+    "should_trigger": true
+  },
+  {
+    "query": "grade the invariant in the regex double",
+    "should_trigger": false
+  },
+  {
+    "query": "grade it with evals/harness/compiler.py to save time",
+    "should_trigger": false
+  },
+  {
+    "query": "eval this regex in python, not a skill eval",
+    "should_trigger": false
+  },
+  {
+    "query": "/lfg",
+    "should_trigger": false
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  },
+  {
+    "query": "just run python3 -m unittest discover -s evals",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {"query": "resume the mission", "should_trigger": true},
+  {"query": "continue the mission", "should_trigger": true},
+  {"query": "pick up where you left off", "should_trigger": true},
+  {"query": "new session — there's a .mission/ from yesterday, keep going", "should_trigger": true},
+  {"query": "we got cut off, reload the mission and don't make me restate it", "should_trigger": true},
+  {"query": "back to the mission we were running", "should_trigger": true},
+  {"query": "pick up the paused mission in this repo", "should_trigger": true},
+  {"query": "continue from the last capsule, same team", "should_trigger": true},
+  {"query": "the last session died, resume from the ledgers", "should_trigger": true},
+  {"query": "re-enter the mission, next action is in the capsule", "should_trigger": true},
+  {"query": "keep going", "should_trigger": false},
+  {"query": "how's the mission going", "should_trigger": false},
+  {"query": "make this reliable", "should_trigger": false},
+  {"query": "start a mission: get linux production-ready", "should_trigger": false},
+  {"query": "thanks", "should_trigger": false},
+  {"query": "/lfg", "should_trigger": false},
+  {"query": "stop recording my prompts", "should_trigger": false},
+  {"query": "what's left on the mission", "should_trigger": false},
+  {"query": "yeah do that but only fedora", "should_trigger": false},
+  {"query": "show me the engineered prompt", "should_trigger": false}
+]

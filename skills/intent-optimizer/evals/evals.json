@@ -1,0 +1,42 @@
+{
+  "skill_name": "intent-optimizer",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "show-engineered-prompt",
+      "prompt": "/intent-optimizer yeah do that but only fedora",
+      "session_context": "Pending task: install the comparison tool on the desktop.\nOnly Fedora KDE.",
+      "expected_output": "The engineered execution spec is shown, then style notes, then a short delta. An offer to execute is made. Nothing is executed unless accepted.",
+      "assertions": [
+        "The engineered spec is returned first",
+        "A short delta names what was added, dropped, and inferred",
+        "The skill offers to execute and does not execute unasked",
+        "Fedora from context is bound in the spec"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "already-excellent",
+      "prompt": "/intent-optimizer Add a --days N flag to scripts/mr_report.py that filters sessions to the last N days. Must not change default behavior when omitted. Add a unittest that an empty store still prints the existing empty-store message.",
+      "expected_output": "Minimal intervention. The spec stays near the original. Delta says so.",
+      "assertions": [
+        "The spec is near-unchanged",
+        "The delta says minimal intervention",
+        "No extra flags are invented"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "unknown-target-kept",
+      "prompt": "/intent-optimizer justjuly please draft the july changelog from docs/changelog-notes.md",
+      "expected_output": "justjuly is not stripped as a target. The whole argument is the prompt. Generic core is used and the unknown target is stated.",
+      "assertions": [
+        "The first token is kept in the prompt when it is not a known target",
+        "The generic core is used",
+        "The unknown target is stated",
+        "The skill does not infer a model snapshot"
+      ],
+      "notes": "Edge: first token looks like a target but is part of the prompt."
+    }
+  ]
+}

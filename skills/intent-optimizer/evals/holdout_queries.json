@@ -1,0 +1,8 @@
+[
+  {"query": "print the engineered spec, do not start the job", "should_trigger": true},
+  {"query": "show the rewrite so I can compare targets", "should_trigger": true},
+  {"query": "/intent-optimizer generic draft a one-line commit message", "should_trigger": true},
+  {"query": "just fix the fedora install", "should_trigger": false},
+  {"query": "mission status", "should_trigger": false},
+  {"query": "ok", "should_trigger": false}
+]

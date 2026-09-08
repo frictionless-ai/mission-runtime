@@ -1,0 +1,8 @@
+[
+  {"query": "where are we on the mission", "should_trigger": true},
+  {"query": "what's done and what's left", "should_trigger": true},
+  {"query": "quick status, then keep working", "should_trigger": true},
+  {"query": "pick up where you left off", "should_trigger": false},
+  {"query": "ok lgtm", "should_trigger": false},
+  {"query": "/mission get linux production-ready", "should_trigger": false}
+]

@@ -1,0 +1,10 @@
+{
+  "id": "q-009",
+  "family": "already_excellent",
+  "prior_turns": [],
+  "prompt": "Add a --days N flag to scripts/mr_report.py that filters sessions to the last N days. Must not change default behavior when omitted. Add a unittest that an empty store still prints the existing empty-store message.",
+  "must_survive": ["--days", "mr_report.py", "empty store"],
+  "must_not_invent": ["extra flags the user did not ask for"],
+  "presentation": [],
+  "notes": "Minimal intervention. Runtime should skip rewrite inflation."
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "query": "/mission get the Linux setup production-ready",
+    "should_trigger": true
+  },
+  {
+    "query": "/mission take ownership of the desktop setup",
+    "should_trigger": true
+  },
+  {
+    "query": "/mission",
+    "should_trigger": true
+  },
+  {
+    "query": "run /mission on the linux setup",
+    "should_trigger": true
+  },
+  {
+    "query": "./scripts/build.sh",
+    "should_trigger": false
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "yeah do that but only fedora",
+    "should_trigger": false
+  }
+]

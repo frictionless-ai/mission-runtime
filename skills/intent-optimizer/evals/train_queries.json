@@ -1,0 +1,50 @@
+[
+  {
+    "query": "show me the engineered prompt",
+    "should_trigger": true
+  },
+  {
+    "query": "/intent-optimizer yeah do that but only fedora",
+    "should_trigger": true
+  },
+  {
+    "query": "compare this prompt for two targets",
+    "should_trigger": true
+  },
+  {
+    "query": "debug the rewrite, I want to see the spec",
+    "should_trigger": true
+  },
+  {
+    "query": "inspect the engineered prompt for this fragment",
+    "should_trigger": true
+  },
+  {
+    "query": "/prompt-optimizer justjuly draft the july changelog",
+    "should_trigger": true
+  },
+  {
+    "query": "make this reliable via the automatic runtime",
+    "should_trigger": false
+  },
+  {
+    "query": "debug the fedora install, don't rewrite a prompt",
+    "should_trigger": false
+  },
+  {
+    "query": "compare two git targets in this repo",
+    "should_trigger": false
+  },
+  {
+    "query": "stop recording my prompts",
+    "should_trigger": false
+  },
+  {
+    "query": "/lfg",
+    "should_trigger": false
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  }
+]

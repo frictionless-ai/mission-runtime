@@ -1,0 +1,141 @@
+name: Eval runners
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Invoke the host CLIs instead of the inspector-only smoke"
+        type: boolean
+        default: false
+      bury:
+        description: "Turns to bury the stated constraint behind"
+        type: string
+        default: "20"
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  # Deterministic and always runs. This is the gate; the CLI jobs are evidence
+  # on top of it, never a substitute for it.
+  local-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Full eval suite
+        run: PYTHONPATH=. python3 -m unittest discover -s evals -v
+      - name: Compiled vs raw inspector A/B
+        run: PYTHONPATH=. python3 scripts/run_local_benchmark.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-harness
+          path: evals/local-runs/
+
+  runner:
+    needs: local-harness
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [claude, copilot]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # Only attempt a live run when someone asked for one and a key exists.
+      # Without both, the job still runs the inspector and reports honestly
+      # that it has no model evidence.
+      - name: Decide run mode
+        id: mode
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+        run: |
+          live=false
+          if [ "${{ github.event.inputs.live }}" = "true" ]; then
+            case "${{ matrix.host }}" in
+              claude)  [ -n "$ANTHROPIC_API_KEY" ] && live=true ;;
+              copilot) [ -n "$COPILOT_TOKEN" ] && live=true ;;
+            esac
+          fi
+          echo "live=$live" >> "$GITHUB_OUTPUT"
+          echo "Live mode for ${{ matrix.host }}: $live"
+
+      - name: Install ${{ matrix.host }} CLI
+        if: steps.mode.outputs.live == 'true'
+        run: |
+          set -eux
+          case "${{ matrix.host }}" in
+            claude)  npm install -g @anthropic-ai/claude-code ;;
+            copilot) npm install -g @github/copilot ;;
+          esac
+
+      # Two arms per case, then a second CLI invocation grades them blind.
+      # That grader is the per-runner subagent: fresh context, sees the replies
+      # as A and B in shuffled order, never learns which arm produced which.
+      - name: Run fixtures and grade them blind
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+          GH_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+        run: |
+          args="--host ${{ matrix.host }} --out evals/local-runs/${{ matrix.host }}-review.json"
+          if [ "${{ steps.mode.outputs.live }}" = "true" ]; then
+            args="$args --live --bury ${{ github.event.inputs.bury || '20' }} --timeout 240"
+          fi
+          PYTHONPATH=. python3 scripts/run_hosted_runner.py $args
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runner-${{ matrix.host }}
+          path: evals/local-runs/${{ matrix.host }}-review.json
+
+  dashboard:
+    needs: [local-harness, runner]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Compose dashboard
+        run: PYTHONPATH=. python3 scripts/compose_runner_dashboard.py --artifacts artifacts --out dashboard
+      - name: Summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          d = json.loads(pathlib.Path("dashboard/dashboard.json").read_text())
+          v, a = d["verdict"], d["archive_evidence"]
+          print("## intent-runtime runner dashboard\n")
+          print(f"**Verdict:** {'positive use' if v['positive_use'] else 'no lift'} "
+                f"(evidence: {v['evidence']})\n")
+          print(f"- Blind-graded CLI cases: {v['cli_graded']}")
+          print(f"- Compiled wins: {v['compiled_wins']} | raw wins: {v['raw_wins']} | ties: {v['ties']}")
+          loc = d.get("local") or {}
+          print(f"- Inspector: n={loc.get('n')} lifts={loc.get('lifts')} "
+                f"losses={loc.get('losses')} avg_delta={loc.get('avg_delta')}\n")
+          print("### Constraint classes ranked by turns ignored\n")
+          print("| class | restatements | mean turns ignored |")
+          print("|---|---|---|")
+          for item in (a.get("top") or [])[:6]:
+              print(f"| {item['label']} | {item['events']} | {item['mean_gap']} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intent-runtime-dashboard
+          path: dashboard/

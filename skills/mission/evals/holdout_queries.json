@@ -1,0 +1,8 @@
+[
+  {"query": "/mission make this reliable", "should_trigger": true},
+  {"query": "start a mission and take ownership", "should_trigger": true},
+  {"query": "legacy /mission for the linux box", "should_trigger": true},
+  {"query": "what's left on the mission", "should_trigger": false},
+  {"query": "ok lgtm", "should_trigger": false},
+  {"query": "just fix the typo in README line 4", "should_trigger": false}
+]

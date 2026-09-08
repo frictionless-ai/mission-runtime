@@ -1,0 +1,22 @@
+[
+  {"query": "/mission get the Linux setup production-ready", "should_trigger": true},
+  {"query": "/mission", "should_trigger": true},
+  {"query": "start a mission: make this reliable", "should_trigger": true},
+  {"query": "start a mission", "should_trigger": true},
+  {"query": "invoke the old mission-runtime command", "should_trigger": true},
+  {"query": "/mission clean up this codebase", "should_trigger": true},
+  {"query": "run /mission on the linux setup", "should_trigger": true},
+  {"query": "legacy mission skill, take ownership of the install", "should_trigger": true},
+  {"query": "start a mission for production-ready linux", "should_trigger": true},
+  {"query": "/mission take ownership of the desktop setup", "should_trigger": true},
+  {"query": "mission status", "should_trigger": false},
+  {"query": "how's the mission going", "should_trigger": false},
+  {"query": "resume the mission", "should_trigger": false},
+  {"query": "stop recording my prompts", "should_trigger": false},
+  {"query": "make this reliable", "should_trigger": false},
+  {"query": "thanks", "should_trigger": false},
+  {"query": "/lfg", "should_trigger": false},
+  {"query": "yeah do that but only fedora", "should_trigger": false},
+  {"query": "show me the engineered prompt", "should_trigger": false},
+  {"query": "./scripts/build.sh", "should_trigger": false}
+]

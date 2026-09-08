@@ -1,0 +1,34 @@
+[
+  {
+    "query": "the old infer-intent skill please",
+    "should_trigger": true
+  },
+  {
+    "query": "run infer-intent, then continue the pipeline",
+    "should_trigger": true
+  },
+  {
+    "query": "/infer-intent make the merge tool work on fedora",
+    "should_trigger": true
+  },
+  {
+    "query": "infer implicit intent and adjacent dependencies for this change",
+    "should_trigger": true
+  },
+  {
+    "query": "infer what this TypeError means",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "infer a better prompt and show it, don't compile",
+    "should_trigger": false
+  },
+  {
+    "query": "infer whether we should resume the mission",
+    "should_trigger": false
+  }
+]

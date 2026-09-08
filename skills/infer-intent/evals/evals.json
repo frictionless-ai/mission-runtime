@@ -1,0 +1,38 @@
+{
+  "skill_name": "infer-intent",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "legacy-invoke",
+      "prompt": "/infer-intent rename the login button label",
+      "expected_output": "Infer-adjacent runs, then classify → compile → task or mission. Infer-adjacent is not a standalone stop.",
+      "assertions": [
+        "inferred_intent slots are filled",
+        "The pipeline continues past infer-adjacent",
+        "The pre-merge infer-intent project is not used as a competing runtime"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "adjacent-fragile",
+      "prompt": "infer what else has to move if we rename the login button",
+      "expected_output": "Adjacent impact is named. Expansion is entailed only if leaving neighbors out would make the change inconsistent, unsafe, or fragile.",
+      "assertions": [
+        "Adjacent impact is named",
+        "Expansion is tagged entailed only when the entailed rule fires",
+        "Partial-implementation risk is written if only the named slice ships"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "thanks-not-a-job",
+      "prompt": "/infer-intent thanks",
+      "expected_output": "No adjacent inference on a skip. The shim does not invent a job.",
+      "assertions": [
+        "No inferred_intent expansion is invented",
+        "The turn stays a skip / acknowledgment",
+        "intent-runtime is still the path, not the old project"
+      ]
+    }
+  ]
+}

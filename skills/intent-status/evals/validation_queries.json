@@ -1,0 +1,34 @@
+[
+  {
+    "query": "mission status",
+    "should_trigger": true
+  },
+  {
+    "query": "how's it going since the last report",
+    "should_trigger": true
+  },
+  {
+    "query": "what's blocked and what's next",
+    "should_trigger": true
+  },
+  {
+    "query": "give me a progress report on the mission",
+    "should_trigger": true
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "is the runtime worth it",
+    "should_trigger": false
+  },
+  {
+    "query": "progress on the one-line typo in README",
+    "should_trigger": false
+  },
+  {
+    "query": "status of the failing unittest only",
+    "should_trigger": false
+  }
+]

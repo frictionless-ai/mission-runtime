@@ -1,0 +1,8 @@
+[
+  {"query": "/prompt-uplift bro why is this still broken", "should_trigger": true},
+  {"query": "PROMPT_UPLIFT_CANDIDATE: only the login label", "should_trigger": true},
+  {"query": "legacy prompt-uplift, don't infer a model", "should_trigger": true},
+  {"query": "just fix the fedora install", "should_trigger": false},
+  {"query": "ok lgtm", "should_trigger": false},
+  {"query": "/mission", "should_trigger": false}
+]
