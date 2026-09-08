@@ -29,6 +29,50 @@ class SessionSignalTests(unittest.TestCase):
     def test_thanks_is_quiet(self) -> None:
         self.assertEqual(detect("thanks", ""), [])
 
+    def test_self_handhold_vocabulary_expansion_is_specific(self) -> None:
+        """Backlog item: SELF_HANDHOLD_PATTERN missed plausible paraphrases
+        of the same complaint (docs/backlog.md, self-handhold trigger
+        vocabulary). Each new branch requires an explicit you/it object so
+        it does not fire on an unrelated feature-spec sentence that happens
+        to share a verb ("remind", "tell", "make me") with a different
+        object.
+        """
+        # "why do I always have to tell you to verify this actually works" is
+        # covered exactly by fixture sp-hh-remind-verify via
+        # test_detect_matches_fixtures above; not repeated here.
+        true_positives = [
+            "i shouldn't have to remind you to check your own work",
+            "can you just handle this without me babysitting every step",
+            "i keep having to spell out the next step for you",
+            "you always make me tell you when something is broken",
+            "i shouldn't have to walk you through every step",
+            # Exercises the tell-you-to-(check) arm specifically, distinct
+            # from the remind-you arm above.
+            "why do I have to keep telling you to check this every time",
+        ]
+        for msg in true_positives:
+            self.assertIn("self_handhold", detect(msg, ""), msg)
+
+        false_positives = [
+            "you have to remind users to log in before checkout",
+            "I have to tell you the deadline moved to Friday",
+            "can you walk me through the deployment steps",
+            "please remind me tomorrow about the meeting",
+            "the docs need to spell out every configuration option",
+            "don't make me tell the whole story again",
+            "babysit the container until it reports healthy",
+            # Regression: "spell out" and "babysit ... step" originally had
+            # no you/it object requirement, unlike their siblings -- found by
+            # code review, fired on ordinary feature-spec sentences.
+            "i have to spell out the entire proposal for the client in painful detail",
+            "we have to spell out the api contract in the design doc",
+            "the intern is babysitting each step of the deployment pipeline",
+            "write a retry wrapper that has to babysit each step of the "
+            "migration and retry on failure",
+        ]
+        for msg in false_positives:
+            self.assertNotIn("self_handhold", detect(msg, ""), msg)
+
     def test_lift_promotes_fedora_and_negations(self) -> None:
         ctx = "Only Fedora KDE.\nDo not commit.\nDo not push."
         lifted = " ".join(lift_constraints(ctx)).lower()

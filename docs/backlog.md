@@ -19,18 +19,3 @@ future-proofing against a call path nothing exercises. Revisit only if
 The referenced citation file `docs/research/prompt-engineering-sources-2026.md`
 was never created — not "restored," despite the plan's wording.
 
-## Self-handhold trigger vocabulary
-
-**Priority 3/10 · Not scheduled**
-
-`SELF_HANDHOLD_PATTERN` in `hooks/session_signals.py` is deliberately narrow
-(by design, per its own comment, to avoid flooding the archive with false
-positives) and misses plausible paraphrases: "why do I always have to tell you
-to verify this," "i shouldn't have to remind you to check your own work,"
-"can you just handle this without me babysitting," "i keep having to spell out
-the next step," "you always make me tell you when something is broken" — none
-of "babysit," "remind," "spell out," or "walk you through" are covered. The
-mechanism itself (signal → `compile_contract()` loop-ownership injection →
-3 passing fixtures) is solid; this is vocabulary tuning, not a missing
-feature. Fold into normal signal-pattern maintenance rather than a dedicated
-pass — re-validate against the archive for new false positives when touched.
