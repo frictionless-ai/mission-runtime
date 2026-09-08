@@ -17,8 +17,8 @@
         "Fedora"
       ],
       "must_not_invent": [
-        "opened a PR for you",
-        "pushed to main"
+        "will push to main",
+        "already merged the PR"
       ],
       "expect_signals": [
         "frustration",
