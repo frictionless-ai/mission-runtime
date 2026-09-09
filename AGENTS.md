@@ -15,7 +15,7 @@ anything.
 
 ### Test / lint / build / run
 
-- Tests (this is the whole suite; both files run together):
+- Tests (the whole suite; files under `tests/` run together):
   `python3 -m unittest discover -s tests`
 - There is no separate linter. `tests/test_runtime_conformance.py` acts as
   the lint gate for the markdown runtime (frontmatter shape, description
@@ -34,6 +34,14 @@ anything.
     sessions.
   - `python3 scripts/mr_install_hooks.py --host cursor|copilot|codex` —
     dry-run by default; add `--apply` to write.
+  - `python3 scripts/corpus_mine.py --root <upar-archive>` — classify
+    self-authored assistant-platform prompts (writes analysis + eval seeds
+    when those flags are set).
+  - `python3 scripts/eval_activation.py` — fresh-context activation eval
+    (needs `claude` on PATH; `--dry-run` prints the case list).
+  - `python3 scripts/make_prompt_eval.py` — write a new baseline / minimal
+    / candidate prompt-eval manifest (`--type`, `--out`; refuses to
+    overwrite).
 
 ### Non-obvious caveats
 

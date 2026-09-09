@@ -49,8 +49,10 @@ HAZARDS = {
         r"think hard|think carefully|think step|think deeply|ultrathink", re.IGNORECASE
     ),
     # The runtime must read the same on any executing model. A model name in
-    # a surface is a capability assumption that cannot be observed or retired;
-    # sourced model-specific findings live in docs/prompt-style.md instead.
+    # a skill, agent, or skill-local reference is a capability assumption
+    # that cannot be observed or retired. Sourced model-specific findings
+    # live in docs/prompt-style.md and in references/models/ (data files;
+    # exempt from this grep).
     "model-coupling": re.compile(
         r"\b(opus|sonnet|haiku|fable|mythos|gemini|llama|mistral)\b"
         r"|\bgpt-?\d|\bclaude-\d",
@@ -104,6 +106,9 @@ class SkillConformance(unittest.TestCase):
                 "mission-resume",
                 "mission-status",
                 "mission-telemetry",
+                "prompt-runtime",
+                "prompt-optimizer",
+                "prompt-engineering",
             },
         )
 
@@ -403,6 +408,22 @@ class StyleHazards(unittest.TestCase):
                 self.assertFalse(
                     hits, f"{path}: {name} pattern present: {hits[:3]}"
                 )
+
+    def test_model_guidance_dir_is_the_exemption(self):
+        """Model names are subject matter in references/models/, not a
+        coupling leak. The directory must exist so the exemption has a
+        home, and it must stay outside the skill-reference glob."""
+        models = REPO / "references" / "models"
+        self.assertTrue((models / "index.md").is_file())
+        self.assertTrue((models / "generic.md").is_file())
+        skill_refs = {p.resolve() for p in REFERENCES}
+        for path in models.glob("*.md"):
+            self.assertNotIn(
+                path.resolve(), skill_refs,
+                f"{path} is a skill-local reference; model names would "
+                "fail the hazard grep. Keep family files at "
+                "references/models/.",
+            )
 
 
 class ManifestParity(unittest.TestCase):

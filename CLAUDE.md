@@ -4,9 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**mission-runtime** is a Claude Code plugin that implements an intent-first autonomous engineering runtime. It lets Claude take ownership of outcome-shaped missions ("make this reliable", "improve performance") rather than bounded tasks, keeping persistent state on disk across sessions and delegating bounded work to specialist agents.
+**mission-runtime** is a Claude Code plugin whose primary job is invisible
+prompt engineering: a user writes naturally (including short, vague, slangy,
+or follow-up-fragment messages) and the plugin reconstructs a self-contained
+execution spec, delegates it to a specialist, and renders the answer in the
+user's style. A legacy `/mission` path still exists for long-horizon work
+that needs on-disk `.mission/` ledgers and a persistent control loop.
 
-Core mechanism: recover the need behind the user's words, write an operating contract, run a persistent control loop (interpret → inspect → model → queue → execute → verify → update memory → generate follow-ups → replan), verify with evidence, and stop only on a substantive condition — including an honest declaration of failure when no route remains.
+Core automatic path: recognize → compile (intent, recovered context,
+semantic constraints, evidence) → delegate → render. Presentation
+preferences stay at the parent. The user does not have to invoke a command.
 
 Product grounding (problem, approach, metrics, tracks) lives in `STRATEGY.md`. A telemetry layer records what each run did to `~/.missionruntime/` on local disk; see Telemetry Subsystem below.
 
@@ -18,9 +25,12 @@ Almost everything in this repo is instructions: skills, reference docs, agent de
 
 ### Skills (`skills/` directory)
 
-Five skills, each `skills/<name>/SKILL.md` with frontmatter `name`, `description` (the trigger surface — concrete quoted phrases, third person), and `metadata.version` (kept equal to the plugin version):
+Eight skills, each `skills/<name>/SKILL.md` with frontmatter `name`, `description` (the trigger surface — concrete quoted phrases, third person), and `metadata.version` (kept equal to the plugin version):
 
-- **mission** — the orchestrator: intake (need-behind-the-ask diagnosis, message normalization, contract, readback), the control loop, commissioning, verification, the question gate, communication rules, stopping. Its ten reference docs live in `skills/mission/references/` and are each linked once from the SKILL.md body:
+- **prompt-runtime** — the automatic path. Inline (it needs the conversation). Compiles a self-contained spec, delegates via the Task tool, applies presentation preferences only when answering. Discovery is `description` + `when_to_use` (combined listing cap 1,536 characters). References: `compile-spec.md`, `context-recovery.md`. Applies the authoring skill's evidence ceiling when a compile would invent unsourced names.
+- **prompt-optimizer** — manual `/prompt-optimizer [target-model] <prompt>`. `disable-model-invocation: true`. Routes the optional first token through `references/models/index.md`. When the user wants a reusable prompt of a named kind rather than an execution spec, it loads the authoring skill's type router and quality checklist.
+- **prompt-engineering** — manual `/prompt-engineering`. `disable-model-invocation: true`. The user wants a prompt (or an audit of one) as the artifact: system prompts, coding-agent briefs, review rubrics, image prompts, eval cases. References: `type-router.md`, `evidence-calibration.md`, `quality-checklist.md`. Doctrine absorbed from the vendored trees in `docs/research/upstream/`.
+- **mission** — legacy long-horizon orchestrator (`disable-model-invocation: true`). Explicit `/mission` only. The orchestrator: intake (need-behind-the-ask diagnosis, message normalization, contract, readback), the control loop, commissioning, verification, the question gate, communication rules, stopping. Its ten reference docs live in `skills/mission/references/` and are each linked once from the SKILL.md body:
   - `calibration.md` — the model-agnostic emission doctrine: what every emitted prompt fixes (destination, reason, terrain, laws, evidence) and what it leaves free (the route), the constructs the runtime never emits, the scaffolding ratchet, the observed-signal → commission-repair table, depth as dispatch configuration, the host capability probe.
   - `intent-contract.md` — need diagnosis, message-normalization repair table, evidence hierarchy, confidence tiers, contract template (original request, provenance tags, constraint budget), readback (round-trip check), the question gate (question packets with silence-defaults), and the non-blocking questions channel.
   - `control-loop.md` — loop stages with consequence-proportional ceremony, prioritization, parallelism and conflict control, stall detection, context management, budgets.
@@ -31,7 +41,7 @@ Five skills, each `skills/<name>/SKILL.md` with frontmatter `name`, `description
   - `verification.md` — tiered verification depth, the evidence standard, independent review routing, the problem-id circuit breaker (three attempts, then stop-and-choose).
   - `stopping.md` — continuation review, stopping conditions, stop-as-decision, failure reports, the final report template.
   - `telemetry.md` — the two capture paths, the fallback record shape, privacy controls, the recorder's three rules.
-- **mission-brief** — the elicitation front half: fires when an ask is too underspecified to build from, recovers the four decision inputs (outcome, boundary, situation, criteria) by conversation, and hands the result to `mission` as contract material. Non-blocking by construction — every question is an answer card with autofilled options, a marked default that fires on silence, and a hands-off option; work starts in the same turn the cards are offered. Its two reference docs live in `skills/mission-brief/references/` and are each linked once from its SKILL.md body:
+- **mission-brief** — legacy elicitation front half (`disable-model-invocation: true`). Recovers the four decision inputs (outcome, boundary, situation, criteria) by conversation for an explicit mission, and hands the result to `mission` as contract material. Ordinary underspecified asks go to prompt-runtime. Non-blocking by construction — every question is an answer card with autofilled options, a marked default that fires on silence, and a hands-off option; work starts in the same turn the cards are offered. Its two reference docs live in `skills/mission-brief/references/` and are each linked once from its SKILL.md body:
   - `elicitation.md` — the measured conversational moves that draw out detail, the ones that end a thread, and the disclosure-beats-questions asymmetry behind both.
   - `answer-cards.md` — card anatomy, autofill sourcing and provenance, the default/silence contract, the hands-off waiver boundary, and the cards that should not be sent.
 - **mission-resume** — reload `.mission/`, reconcile against repo reality, re-enter the loop without re-asking anything.
@@ -59,6 +69,9 @@ This is where the plugin's executable code lives; the rest of the repo is markdo
 - **mr_report.py** — aggregates the NDJSON into per-session rows, then compares mission sessions against non-mission ones. Flags: `--days N`, `--sessions`, `--json`. Reports cost only (wall-clock, tool calls, prompts, subagent counts) and explicitly declines to score value.
 - **mr_doctor.py** — checks whether recording is actually happening: interpreter, recorder runs, config and env switches, `hooks/hooks.json` parses, which hosts are wired, store size and freshness, recorder error log. Exits 1 when it finds a problem.
 - **mr_install_hooks.py** — renders a host hook template with an absolute recorder path and writes it to that host's config location. `--host cursor|copilot|codex`, `--scope user|project`, `--apply`. Dry run by default; backs up an existing target. Claude Code never needs this.
+- **corpus_mine.py** — classify self-authored assistant-platform prompts from a UPAR archive; writes the pattern analysis and activation-eval seeds.
+- **eval_activation.py** / **eval_quality.py** — fresh-context eval runners. `--dry-run` lists cases; live runs need `claude` on PATH.
+- **make_prompt_eval.py** — write a new baseline / minimal / candidate prompt-eval manifest. Refuses to overwrite an existing file.
 
 ### Hook configs (`hooks/` directory)
 

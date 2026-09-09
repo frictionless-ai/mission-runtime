@@ -1,21 +1,15 @@
 ---
 name: mission
 description: >
-  This skill should be used whenever the user states a broad, outcome-shaped
-  objective rather than a narrow single task — phrases like "take ownership of",
-  "make this reliable", "improve performance", "make it fast", "fix Linux setup",
-  "clean up this codebase", "get this production-ready", "make the tests solid",
-  or any instruction that describes a desired end state of a project rather than
-  one bounded deliverable — including hedged phrasings like "could you maybe
-  look at making this more reliable". Also triggers on "start a mission", "run
-  this as a mission", or "/mission". A bounded micro-task with one named
-  deliverable ("rename this variable", "fix this typo") is not a mission — just
-  do it. The skill converts sparse intent into an operating contract, writes
-  the full brief for every specialist it commissions, and runs a persistent
-  plan–execute–verify–replan loop until a substantive stopping condition is
-  reached.
+  Legacy long-horizon orchestrator. Use only when the user explicitly
+  starts a mission — "start a mission", "run this as a mission", or
+  "/mission" — and wants a persistent contract, on-disk ledgers, and a
+  plan–execute–verify–replan loop across sessions. Ordinary lazy or
+  vague tasks belong to prompt-runtime, not this skill. A bounded
+  micro-task with one named deliverable is not a mission.
+disable-model-invocation: true
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Mission Runtime

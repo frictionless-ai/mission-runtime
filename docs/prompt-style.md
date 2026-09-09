@@ -92,12 +92,16 @@ change gets an independent, non-authoring check") holds on both; a procedure
 
 Three rules follow:
 
-- **No model names, no model-generation compensations as permanent rules.**
-  A procedure added because some model needed it (forced planning phases,
-  fixed agent counts, mandated search sequences, continuation nagging) is a
-  *repair*, not a default. A repair is recorded with the observed failure it
-  corrects, so it can be retested and retired when it stops being
-  load-bearing. Scaffolding whose reason nobody can name is debt. [F5][CE]
+- **No model names in instruction surfaces, no model-generation
+  compensations as permanent rules.** A procedure added because some model
+  needed it (forced planning phases, fixed agent counts, mandated search
+  sequences, continuation nagging) is a *repair*, not a default. A repair
+  is recorded with the observed failure it corrects, so it can be retested
+  and retired when it stops being load-bearing. Scaffolding whose reason
+  nobody can name is debt. [F5][CE] Model names are allowed in
+  `references/models/` only — that directory is data the optimizer loads
+  for a named downstream target, not a capability assumption baked into a
+  skill. The conformance hazard grep exempts it.
 - **Host capabilities are referenced conditionally.** "Where the host
   provides a session task list / worktree isolation / a scheduler / a
   per-agent effort control, use it" — always with the ledger-based
@@ -172,6 +176,7 @@ One term per concept, everywhere:
 | Outcome, boundary, situation, criteria | decision inputs |
 | An agent's returned output | report |
 | `~/.missionruntime/` | the store |
+| Evidence ceiling | C0 / C1 / C2 |
 | Loop stages | interpret, inspect, model, queue, commission, execute, verify, update memory, generate follow-ups, replan |
 
 ("Learn" is not a stage name; use "update memory" and "generate
@@ -297,8 +302,10 @@ change lands in `.claude-plugin/plugin.json` and
 2. `claude plugin validate . --strict` where the CLI is available. [CCP]
 3. Grep the changed files for the five hazards: reasoning-echo phrasing,
    emphasis capitals, anti-laziness prompts, "think hard" rituals, and model
-   or model-family names in a runtime surface. All five counts were zero at
-   baseline (2026-08-07) and stay zero.
+   or model-family names in a runtime surface (skills, agents,
+   skill-local references, README). `references/models/` is the
+   sanctioned home for model names and is exempt. All five counts on
+   instruction surfaces were zero at baseline (2026-08-07) and stay zero.
 4. Cross-references resolve; the terminology table is respected; every
    skill description keeps or strengthens its concrete trigger phrases.
 5. For consequential rewrites: a fresh-context adversarial review, told to

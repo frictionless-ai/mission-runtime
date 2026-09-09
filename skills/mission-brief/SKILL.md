@@ -1,22 +1,15 @@
 ---
 name: mission-brief
 description: >
-  This skill should be used when a request is too underspecified to build
-  from — "make it better", "just figure it out", "idk, something like that",
-  "you know what I mean", "fix the thing", a bare comparison ("X vs Y?"), a
-  pronoun with no referent ("do the same for that one"), or a rambling
-  half-explained idea — and when the user says "help me write a prompt", "I
-  don't know how to explain this", "I'm bad at explaining", "I hate writing
-  prompts", or asks something whose answer would change depending on facts
-  they have not given. It recovers the missing decision inputs by
-  conversation rather than interrogation: it states its own reading first,
-  then offers answer cards with pre-filled options, a recommended default,
-  and a hands-off option that ends the questions for the rest of the
-  mission. Work starts immediately and silence keeps it running, so
-  answering is always optional. A request that already names its outcome and
-  its constraints goes straight to the mission skill instead.
+  Legacy elicitation front-half for an explicit mission. Use when the
+  user asks to "start a mission" or "/mission-brief" and the ask is too
+  thin to write a mission contract from. Recovers outcome, boundary,
+  situation, and criteria via answer cards with silence-defaults.
+  Ordinary underspecified tasks belong to prompt-runtime, not this
+  skill.
+disable-model-invocation: true
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Mission Brief
