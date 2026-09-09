@@ -1,6 +1,12 @@
-# Local Claude Code session state (worktrees, local settings)
-.claude/
-
-# Python bytecode from the telemetry scripts and tests
+.firecrawl/
 __pycache__/
-*.py[cod]
+*.pyc
+.remember/
+.venv/
+.pytest_cache/
+.local/
+evals/live-runs/*.json
+evals/local-runs/*
+evals/workspaces/*/iteration-*/
+.mission/
+agentdecompile_projects/

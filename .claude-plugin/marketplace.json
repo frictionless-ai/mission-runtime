@@ -1,16 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "mission-runtime",
-  "description": "Intent-first autonomous engineering runtime for Claude Code",
+  "name": "intent-runtime",
+  "description": "Unified intent, compile, and mission runtime",
   "owner": {
-    "name": "bodencrouch"
+    "name": "Boden Crouch"
   },
   "plugins": [
     {
-      "name": "mission-runtime",
-      "description": "Give Claude an outcome instead of a task list. The runtime works out what you actually need, writes it down as a contract, and then writes the full brief for every specialist it sends out \u2014 the prompt engineering you would otherwise do yourself. It checks each brief before anyone acts on it, proves results with evidence, and keeps mission memory on disk so work survives sessions. It stops only when the outcome is verified, or says honestly why it cannot be. Local-only telemetry records what each run cost.",
+      "name": "intent-runtime",
+      "description": "If a competent human collaborator could infer the job, infer it too, supply the workflow, and do the work. Recovers intent, compiles an execution contract, delegates or owns the outcome.",
       "author": {
-        "name": "bodencrouch"
+        "name": "Boden Crouch"
       },
       "source": "./",
       "category": "development",
@@ -18,9 +18,8 @@
         "autonomy",
         "orchestration",
         "mission",
-        "subagents",
-        "engineering",
-        "long-horizon"
+        "intent",
+        "prompt-uplift"
       ]
     }
   ]

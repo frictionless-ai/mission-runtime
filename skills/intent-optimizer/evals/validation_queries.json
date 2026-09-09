@@ -1,0 +1,34 @@
+[
+  {
+    "query": "why is this prompt weak? show the engineered version",
+    "should_trigger": true
+  },
+  {
+    "query": "I want to see the compiled prompt before anyone runs it",
+    "should_trigger": true
+  },
+  {
+    "query": "show me the execution spec, don't execute",
+    "should_trigger": true
+  },
+  {
+    "query": "don't run it, just show the rewritten prompt",
+    "should_trigger": true
+  },
+  {
+    "query": "yeah do that but only fedora \u2014 just do the job, don't show me a prompt",
+    "should_trigger": false
+  },
+  {
+    "query": "compile and execute, I don't want to see the spec",
+    "should_trigger": false
+  },
+  {
+    "query": "help me write a prompt, I don't know how to explain this",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  }
+]

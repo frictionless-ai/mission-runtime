@@ -1,0 +1,22 @@
+[
+  {"query": "/prompt-uplift yeah do that but only fedora", "should_trigger": true},
+  {"query": "PROMPT_UPLIFT_CANDIDATE: fix the label, don't rewrite the rest", "should_trigger": true},
+  {"query": "/prompt-uplift claude-sonnet-4-6 draft the changelog from notes.md", "should_trigger": true},
+  {"query": "run prompt-uplift on this follow-up", "should_trigger": true},
+  {"query": "the old prompt-uplift skill please, fedora only", "should_trigger": true},
+  {"query": "/prompt-uplift", "should_trigger": true},
+  {"query": "invoke prompt-uplift, pass the target through", "should_trigger": true},
+  {"query": "PROMPT_UPLIFT_CANDIDATE mark on this correction", "should_trigger": true},
+  {"query": "use the legacy prompt-uplift path", "should_trigger": true},
+  {"query": "/prompt-uplift just july", "should_trigger": true},
+  {"query": "yeah do that but only fedora", "should_trigger": false},
+  {"query": "uplift my mood about this bug", "should_trigger": false},
+  {"query": "help me write a prompt", "should_trigger": false},
+  {"query": "show me the engineered prompt", "should_trigger": false},
+  {"query": "legacy git hook, not prompt-uplift", "should_trigger": false},
+  {"query": "candidate for a better commit message only", "should_trigger": false},
+  {"query": "uplift the fedora install without /prompt-uplift", "should_trigger": false},
+  {"query": "invoke intent-runtime directly, no legacy path", "should_trigger": false},
+  {"query": "thanks", "should_trigger": false},
+  {"query": "/lfg", "should_trigger": false}
+]

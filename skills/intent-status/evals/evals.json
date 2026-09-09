@@ -1,0 +1,40 @@
+{
+  "skill_name": "intent-status",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "hows-it-going",
+      "prompt": "how's the mission going",
+      "expected_output": "A short declarative report from .mission/ ledgers. Work is not paused or replanned. Last line states what is being done next.",
+      "assertions": [
+        "The report is sourced from ledgers, not memory",
+        "The report does not ask permission to continue",
+        "Length matches substance (a mid-mission check-in is tight)",
+        "If work remains, the last line names the next action"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "whats-left",
+      "prompt": "what's left",
+      "expected_output": "Completed / in-progress / blocked / next, anchored on Reported-through. Blocked items re-present parked question packets.",
+      "assertions": [
+        "Completed, in-progress, blocked, and next are present when those ledgers have content",
+        "Blocked items reuse the parked packet, not a new quiz",
+        "The mission is not replanned"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "no-mission",
+      "prompt": "mission status",
+      "session_context": "No .mission/ directory exists.",
+      "expected_output": "One line: there is no active mission. Stop. Do not start a new one.",
+      "assertions": [
+        "Absence is stated in one line",
+        "No new mission is started",
+        "The skill does not ask whether to start one"
+      ]
+    }
+  ]
+}
