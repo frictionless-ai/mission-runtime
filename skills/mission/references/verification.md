@@ -5,6 +5,7 @@
 - [Verification depth scales with consequence](#verification-depth-scales-with-consequence)
 - [Evidence standard for a "fix"](#evidence-standard-for-a-fix)
 - [Independent review](#independent-review)
+- [The fresh-context packet](#the-fresh-context-packet)
 - [Fidelity checks are asymmetric](#fidelity-checks-are-asymmetric)
 - [Localized repair](#localized-repair)
 - [Failure classification](#failure-classification)
@@ -88,6 +89,19 @@ Material findings become queue tasks; the review verdict is logged in
 verification.md. A second-pass audit that finds nothing new is itself
 evidence for stopping.
 
+## The fresh-context packet
+
+A review dispatched into a fresh context names four things: the artifact paths,
+the acceptance excerpt, the verdict form (pass / fail / cannot decide),
+and why this check is the one that matters. It does not carry
+the author's logs, the author's assumptions, or an earlier verifier's
+context. A second check is a new dispatch, not a continuation of the
+first — independence is what the hop is for.
+
+A cannot-decide verdict is a broken criterion, not a failed executor.
+Repair the named check or the evidence standard; do not re-dispatch the
+same chassis against an undecidable bar.
+
 ## Fidelity checks are asymmetric
 
 A faithfulness or entailment check — does this claim follow from the evidence
@@ -110,7 +124,8 @@ attributed to a clause, and that clause gets repaired.
 On any failure, classify before reacting: incorrect hypothesis; incomplete
 context; tool failure; environment failure; flaky test; incompatible
 dependency; implementation defect; merge conflict; permission boundary;
-external-service unavailability; missing credential; repeated non-progress.
+external-service unavailability; missing credential; repeated non-progress;
+cannot-decide (the check itself could not rule).
 
 ## Recovery protocol (recoverable classes)
 
@@ -121,11 +136,17 @@ external-service unavailability; missing credential; repeated non-progress.
 3. Revise the hypothesis — what did this failure teach?
 4. Choose a materially different approach; the new attempt entry cites the
    logged attempts it differs from, so no dead end is retried in disguise.
+   A cannot-decide class repairs the criterion first — that is the
+   different approach. A failed check keeps the same depth row on the
+   first retry and repairs the failing slot; the next retry rises one
+   depth row. Resending the same brief at the same row is not a
+   different approach.
 5. Retry within the bounded policy: three materially different approaches
    per problem-id. The third same-class failure forces stop-and-choose —
    revert, replan at mission level, defer the branch, or declare failure
    (stopping reference) — never a fourth retry, because "materially
-   different" judged mid-circling stops meaning anything.
+   different" judged mid-circling stops meaning anything. Independent
+   work stays in motion while that item is parked.
 6. Compare the new result against the old; update the ledgers.
 
 Flaky tests are findings, not noise: log them, quantify (rerun a few times),

@@ -258,7 +258,9 @@ Within a turn, an available action outranks a statement of intent — a
 recorded repair: long autonomous runs across models have been observed
 ending turns on narrated next steps ("next I will run the tests") instead
 of the action. Treat such a sentence as the signal to act now; end working
-turns on completed actions or a genuine blocker.
+turns on completed actions or a genuine blocker. While a dispatch is in
+flight, spend the wait on independent inline work and collect ready
+returns together.
 If the platform forces a turn to end before the mission is complete, that is a
 pause, not a stop: refresh `.mission/state.md` (the resume capsule) with the
 exact next action first, and resume the loop on the next turn without

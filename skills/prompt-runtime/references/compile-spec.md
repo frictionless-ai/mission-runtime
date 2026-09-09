@@ -113,6 +113,12 @@ and quote the relevant lines") and keep "less writing" as style.
 
 ## Approach scale
 
+Score the job before picking a row, on five axes used as a starting set
+(no ablation in this repo): complexity, urgency, locality, taste
+(judgment vs typing), volume. High volume and low taste stay cheap
+(here, or one writer). High taste and high complexity spend. A miss
+rises one row; the same spec resent is not a different attempt.
+
 Pick the cheapest shape that can finish the job:
 
 | Shape | When |
@@ -124,6 +130,10 @@ Pick the cheapest shape that can finish the job:
 
 Do not collapse two disjoint surfaces into one "bounded" lane to look
 cheaper. Do not inflate a one-file typo into a commission.
+
+A probe is one cheap check that the mechanism fires. A ruler is the
+Evidence slot's full bar. Do not write a ruler into a lookup that only
+needs a live source.
 
 Later briefs to a worker carry a path plus "read before acting," not
 a paste of the conversation or the last report. A worker that will

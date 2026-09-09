@@ -396,6 +396,42 @@ class VerificationPortability(unittest.TestCase):
             "not the one that verifies it",
         )
 
+    def test_fresh_context_packet_is_named(self):
+        """A reviewer that inherits author logs is not independent. The
+        packet is what keeps the hop a check rather than a continuation."""
+        text = VERIFICATION.read_text(encoding="utf-8")
+        for phrase in (
+            "artifact paths",
+            "cannot decide",
+            "Repair the named check",
+        ):
+            self.assertIn(
+                phrase, text,
+                f"verification.md is missing the fresh-context packet "
+                f"clause {phrase!r}",
+            )
+
+
+CALIBRATION = REPO / "skills" / "mission" / "references" / "calibration.md"
+
+
+class CalibrationEconomics(unittest.TestCase):
+    def test_depth_mapping_owns_probe_and_escalation(self):
+        """Depth rows, probe vs ruler, and one-step escalation live in one
+        file so sibling references can name the concept without drifting
+        copies of the table."""
+        text = CALIBRATION.read_text(encoding="utf-8")
+        for phrase in (
+            "Probe and ruler",
+            "rises one row",
+            "Reserved for one hop",
+        ):
+            self.assertIn(
+                phrase, text,
+                f"calibration.md is missing the depth-economics clause "
+                f"{phrase!r}",
+            )
+
 
 class StyleHazards(unittest.TestCase):
     def test_no_hazard_patterns(self):

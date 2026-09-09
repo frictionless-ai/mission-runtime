@@ -8,6 +8,7 @@ not a linear prompt chain: every cycle can reorder, add, or retire work.
 - [Stages](#stages)
 - [Prioritization](#prioritization)
 - [Parallelism and conflict control](#parallelism-and-conflict-control)
+- [Turns while work is in flight](#turns-while-work-is-in-flight)
 - [Stall detection](#stall-detection)
 - [Context management](#context-management)
 - [Budgets](#budgets)
@@ -16,8 +17,10 @@ not a linear prompt chain: every cycle can reorder, add, or retire work.
 
 1. **Interpret** — load `.mission/mission.md` (or create it via the
    intent-contract reference on the first cycle). The contract is the fixed
-   point; plans change, the mission does not. Mid-mission user directives
-   enter through the amendment protocol.
+   point; progress is rewritten in state.md. Plans change, the mission does
+   not. A crash recovers from the ledgers, not from a plan remembered in
+   the transcript. Mid-mission user directives enter through the amendment
+   protocol.
 2. **Inspect** — gather evidence: repo layout, docs, tests, config, issues,
    history, runtime behavior, logs, dependencies, packaging, conventions.
    Delegate broad sweeps (repo-cartographer, research-analyst) and run
@@ -96,6 +99,21 @@ files concurrently without an explicit strategy: isolated worktrees/branches
 with a designated merger, one writer plus read-only reviewers, or a
 controlled comparison. Parallelism must reduce elapsed time, not increase
 integration entropy.
+
+## Turns while work is in flight
+
+A turn ends when the inline queue is empty or a genuine blocker is
+recorded — not when a dispatch has been launched. While workers run,
+spend the wait on independent inline work: digest a returned note,
+refine the next commission, update documents the in-flight change does
+not own, run the cheap probe that will greet the return. Collect a
+ready group together rather than interrupting for each arrival.
+
+A ping whose only job is to hold a cache is not a loop event.
+
+A task that has hit its attempt bound is parked (Blocked or Deferred,
+with the evidence). Independent work continues in the same turn. The
+parked item waits for a different approach or a question packet.
 
 ## Stall detection
 

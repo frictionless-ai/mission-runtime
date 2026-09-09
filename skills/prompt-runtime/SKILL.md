@@ -114,9 +114,12 @@ Treat the executor as a capable specialist. Send the spec; leave the
 route free. Do not ask it to expose reasoning, and do not add ritual
 scaffolding the executing model already knows.
 
-Map the job to a chassis using the compile-spec roster. The spec
-travels as the Task prompt. After the report returns, spot-check
-file:line or a rerunnable command before integrating.
+Map the job to a chassis using the compile-spec roster. Score
+complexity, urgency, locality, taste, and volume before picking a
+shape. A probe is one cheap check that the mechanism fires; a ruler
+is the evidence slot's full bar. The spec travels as the Task prompt.
+After the report returns, spot-check file:line or a rerunnable command
+before integrating.
 
 An independent non-authoring check is a dispatch decision for
 consequential changes, not a standing sentence in every spec.

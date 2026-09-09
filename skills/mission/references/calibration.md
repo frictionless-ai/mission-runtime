@@ -89,6 +89,7 @@ cost legible.
 | The point of an ambiguous requirement was missed | Add the governing principle — not more steps |
 | Large cost, small finding | Narrow the objective and lower the dispatch depth: a smaller question, not a shorter answer |
 | A previously failed approach was tried again | Carry the relevant attempts.md excerpt in the commission's context slot as do-not-repeat notes |
+| A cheap dispatch missed a check that was in scope | Rise one row on the depth mapping for the next dispatch of that class; do not resend the same brief to the same chassis |
 
 ## Depth is dispatch configuration
 
@@ -97,23 +98,37 @@ a model selection, a task budget — and not as prose inside the commission. Pro
 intensifiers behave differently on every executor; a dispatch setting is
 either honored or absent, which is a fact the runtime can observe and record.
 
-Where the host exposes no such control, express difficulty as constraints
-instead: a narrower objective, a higher verification tier, an additional
-independent verifier. Those change the work; adjectives only ask for more of
-it.
+Where the host exposes no such control, express difficulty as work shape
+instead: a narrower objective, a named verification tier on the queue item,
+an additional independent verifier. Those change the work; adjectives only
+ask for more of it. The table below is the single mapping; sibling files
+name the concept, they do not copy the rows.
 
-Route depth by consequence, and record the mapping in the contract when the
-mission's mix is unusual:
+| Consequence | Host control | Shape when that control is absent |
+|---|---|---|
+| Routine mechanical | Cheapest setting that has produced acceptable results in this mission | Narrow objective; relevant tests only |
+| Ordinary bounded implementation and review | The default | Evidence standard as written |
+| Difficult diagnosis, cross-cutting change, architecture | Highest the budget supports | Full evidence standard |
+| Completion claim or irreversible release | Reserved for one hop in the phase, not every hop | Independent non-authoring check |
 
-- routine mechanical work — the cheapest setting that has produced acceptable
-  results in this mission
-- ordinary bounded implementation and review — the default
-- difficult diagnosis, cross-cutting change, architecture, completion audits —
-  the highest setting the budget supports
+Route by consequence, and record the mapping in the contract when the
+mission's mix is unusual. When a return is shallow for its row, the next
+dispatch of that class rises one row. When a return spends large cost on a
+small finding, the next drops one row. One step, same class.
 
 A work budget (total effort the mission may spend) and a context budget (what
 fits in one window) are different resources with different owners. The control
 loop owns both; a delegate is handed neither.
+
+### Probe and ruler
+
+A probe answers whether a mechanism fires — one cheap command or one
+file:line. A ruler answers whether the work meets the bar — the evidence
+standard, and for consequential work an independent check. Spend a probe
+on a liveness question; spend a ruler on a claim the mission will believe.
+Record which one ran (the command, or the verdict form) so a later audit
+compares like with like. A failed probe is not a reason to run the ruler
+on the same unread surface; rise one row or gather different evidence.
 
 ## Host capability probe
 

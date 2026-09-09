@@ -63,6 +63,14 @@ one back only as a repair for an observed miss.
 
 ## Dispatch rules
 
+- Score the work before picking a shape, on five axes used as a starting
+  set (no ablation in this repo): complexity (one surface vs many),
+  urgency (blocks other work), locality (named files vs repo-wide), taste
+  (judgment the orchestrator should keep vs mechanical typing), volume
+  (one edit vs many similar). Judgment stays with the orchestrator.
+  Volume and typing go to a writer chassis, or stay inline when a handful
+  of tool calls would finish them. High taste plus high complexity is the
+  expensive shape; high volume plus low taste is not.
 - Default to one worker for anything the orchestrator would finish in a
   handful of tool calls, two to four for a bounded comparison or
   investigation, and more only where responsibilities are genuinely divided.
@@ -72,6 +80,9 @@ one back only as a repair for an observed miss.
   failure mode. These bands are published defaults with no ablation behind
   them: treat them as the starting point and move off them on this mission's
   evidence.
+- A miss on a cheap shape rises one step (inline → one chassis → a tighter
+  brief or a higher depth row → an extra verifier). Resending the same
+  brief to the same chassis is not a different attempt.
 - Size each commission to the largest coherent chunk of ownership the agent
   handles reliably: start outcome-shaped, and narrow on evidence — a failed
   integration check, a visibly shallow or truncated report, decomposition
@@ -95,6 +106,13 @@ one back only as a repair for an observed miss.
 - Record every dispatch in queue.md (task → owner → files owned), and check
   that ownership record before launching any writer.
 - Prefer one writer + read-only reviewers over co-writers.
+- One commission per worker context. Parallel work is distinct commissions,
+  possibly on the same chassis name, not a second objective stuffed into a
+  live one.
+- A worker stopped by a permission or guardrail reports that fence and
+  stops the unit. The orchestrator isolates a human grant as a question
+  packet when one is required; it does not widen the grant on retry to
+  climb the fence.
 - Where the host supports continuing a delegate rather than respawning it,
   continue it for related follow-up work — accumulated context is worth more
   than a cold restart. Verification is the standing exception: a review is
@@ -107,11 +125,16 @@ telemetry, and do not hand-write delegation records while hooks are live.
 
 ## Integration protocol (on every agent return)
 
-1. Read the report; spot-check material claims against the repo. The check is
-   falsifiable, not impressionistic: each material claim carries a file:line
-   the orchestrator verifies, and each verification claim carries a command
+1. Read the report; judge first from that report plus cheap facts the
+   orchestrator can collect without re-deriving the work (`git diff --stat`,
+   the named exit code, the cited file:line). Re-read the whole patch only
+   when those facts contradict the report. The check is falsifiable, not
+   impressionistic: each material claim carries a file:line the
+   orchestrator verifies, and each verification claim carries a command
    the orchestrator can rerun. A report with neither is a hypothesis — send
-   it back or log it rejected in attempts.md.
+   it back or log it rejected in attempts.md. Distill the note into the
+   ledgers before the next decision; raw notes/ files are material, not
+   working memory.
 2. Reconcile conflicts between agents by evidence quality, not seniority of
    arrival. If two credible reports disagree, write a targeted tie-breaker
    commission: claim A, claim B, the discriminating experiment, and the

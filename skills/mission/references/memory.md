@@ -22,7 +22,13 @@ there is no git repo, just use the directory.
 
 Update ledgers as events happen, not in batches at the end — a session can
 die between batches. Append-only files get new entries at the top. Rewritten
-files (state.md) are replaced wholesale.
+files (state.md) are replaced wholesale. The contract (mission.md) is the
+fixed point; progress is mutable in state.md. After a crash, rebuild the
+capsule from the other ledgers — notes/, verification.md, attempts.md,
+decisions.md — those files are the evidence. A plan remembered in the
+transcript is not fresher than they are. One observation per attempts.md
+or decisions.md entry, so a later session can retire a single lesson
+without rereading a bundle.
 
 ## Files
 

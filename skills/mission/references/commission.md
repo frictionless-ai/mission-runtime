@@ -81,7 +81,9 @@ write its report to a file spends a cycle against its charter. The final
 message is data for the orchestrator, not prose for the user.
 
 **`BUDGET`** — a rough effort bound, and what to report if the bound arrives
-before the objective does.
+before the objective does. When the unit is only a probe, the bound is the
+cheap check; arriving without a live mechanism is the report, not a reason
+to expand into a ruler.
 
 ## Self-containment
 
@@ -99,7 +101,10 @@ the commission or sits at a path the commission names.
 A later commission in the same mission carries a pointer — path, and
 "read before acting" — not a paste of the contract or the last report.
 Review and verify commissions receive the claim and the raw evidence,
-not the author's assertion that the claim holds.
+not the author's assertion that the claim holds: artifact paths, the
+acceptance excerpt, the verdict form, and why the check matters. They
+omit the author's logs, the author's assumptions, and any prior
+verifier's context.
 
 ## Chassis and the authority rule
 
@@ -151,7 +156,8 @@ of it.
 7. No slot tells the agent to ask the user anything. The asking tool is
    stripped from every subagent, so such an instruction produces a stall or an
    invented answer. A specialist that needs a decision returns the question in
-   its report; the orchestrator owns the ask.
+   its report; the orchestrator owns the ask. A permission fence is reported
+   and that unit stops; a retry does not widen the grant to climb it.
 8. No slot carries a standing verification-depth instruction — no "double-check
    your work", no "add a final verification step", no "verify with a subagent".
    Guidance on verification depth splits by model generation, so an instruction

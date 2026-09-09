@@ -11,8 +11,8 @@ ten-agent chassis pool, and an eval harness.
 - `skills/prompt-runtime/` runs **inline** in the parent conversation.
   It compiles a self-contained execution spec, delegates via the Task
   tool, and renders the result. Compile owns intervention, diagnostic
-  depth, approach scale, the C0/C1/C2 evidence ceiling, and
-  search-then-packet inquiry.
+  depth, approach scale (score before dispatch; probe vs ruler), the
+  C0/C1/C2 evidence ceiling, and search-then-packet inquiry.
 - `skills/prompt-optimizer/` is manual
   (`disable-model-invocation: true`) and takes an optional
   `[target-model] <prompt>` argument. The same skill authors or audits
@@ -68,12 +68,14 @@ rubric is a functional test, not a phrase list.
 
 The spec is the Task prompt. The executor is a capable specialist from
 the existing roster (research-analyst, regression-investigator,
-implementation-engineer, …). The route is left free. No
-chain-of-thought requests, no ritual scaffolding. An independent
-non-authoring check is a dispatch decision for consequential changes,
-not always-on prose — current model families disagree on verification
-scaffolding, and that disagreement is recorded in
-`references/models/anthropic.md`.
+implementation-engineer, …). Score complexity, urgency, locality,
+taste, and volume before picking a shape. A probe checks that a
+mechanism fires; a ruler checks that the work meets the bar. The route
+is left free. No chain-of-thought requests, no ritual scaffolding. An
+independent non-authoring check is a dispatch decision for
+consequential changes, not always-on prose — current model families
+disagree on verification scaffolding, and that disagreement is recorded
+in `references/models/anthropic.md`.
 
 ## How context is transferred
 
