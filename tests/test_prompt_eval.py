@@ -1,4 +1,4 @@
-"""Tests for scripts/make_prompt_eval.py (vendored from Majkey25)."""
+"""Tests for scripts/make_prompt_eval.py."""
 
 from __future__ import annotations
 

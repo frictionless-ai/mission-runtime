@@ -96,6 +96,11 @@ earlier finding", no pronoun whose antecedent is missing from the text. Every
 file path, error string, prior decision, and prior finding either appears in
 the commission or sits at a path the commission names.
 
+A later commission in the same mission carries a pointer — path, and
+"read before acting" — not a paste of the contract or the last report.
+Review and verify commissions receive the claim and the raw evidence,
+not the author's assertion that the claim holds.
+
 ## Chassis and the authority rule
 
 The plugin's agents are not the routing space. They are chassis — authority

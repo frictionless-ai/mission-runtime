@@ -14,9 +14,7 @@ argument. Mission ceremony is isolated as a legacy `/mission` path.
 |---|---|
 | Automatic skill | `skills/prompt-runtime/` |
 | Manual optimizer | `skills/prompt-optimizer/` |
-| Manual authoring | `skills/prompt-engineering/` |
 | Model guidance (data) | `references/models/` |
-| Upstream snapshots | `docs/research/upstream/` |
 | Architecture | `docs/architecture.md` |
 | Corpus analysis | `docs/research/prompt-pattern-analysis.md` |
 | Source inventory | `docs/research/prompt-engineering-sources-2026.md` |

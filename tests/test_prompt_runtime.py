@@ -306,10 +306,11 @@ class NewSkillSurfaces(unittest.TestCase):
         self.assertIn("disable-model-invocation: true", fm)
         self.assertIn("argument-hint:", fm)
 
-    def test_authoring_skill_is_manual_only(self):
-        fm = self._fm("prompt-engineering")
-        self.assertIn("disable-model-invocation: true", fm)
-        self.assertIn("argument-hint:", fm)
+    def test_optimizer_links_its_references_once(self):
+        body = (REPO / "skills" / "prompt-optimizer" / "SKILL.md").read_text()
+        self.assertEqual(body.count("references/type-router.md"), 1)
+        self.assertEqual(body.count("references/quality-checklist.md"), 1)
+        self.assertEqual(body.count("references/eval-iteration.md"), 1)
 
     def test_runtime_is_auto_invocable(self):
         fm = self._fm("prompt-runtime")
@@ -335,6 +336,8 @@ class NewSkillSurfaces(unittest.TestCase):
         body = (REPO / "skills" / "prompt-runtime" / "SKILL.md").read_text()
         self.assertEqual(body.count("references/compile-spec.md"), 1)
         self.assertEqual(body.count("references/context-recovery.md"), 1)
+        self.assertEqual(body.count("references/evidence-calibration.md"), 1)
+        self.assertEqual(body.count("references/grounded-inquiry.md"), 1)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,9 @@
 # Context recovery
 
 A follow-up fragment is a complete task once earlier turns are folded
-in. The current message is a delta, not the whole request.
+in. The current message is a delta, not the whole request. Recover
+first; ask second. The search order and the packet shape live in the
+grounded-inquiry reference the skill body names.
 
 ## What to recover
 

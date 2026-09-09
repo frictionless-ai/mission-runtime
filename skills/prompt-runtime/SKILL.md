@@ -35,9 +35,10 @@ happened.
 Read `references/compile-spec.md` before the first compile. Read
 `references/context-recovery.md` when the current message depends on an
 earlier turn (fragments, deixis, corrections, "that" / "this" / "the
-thing"). When the compile would name files, APIs, or architecture that
-were not supplied or inspected, apply the evidence ceiling in
-`${CLAUDE_PLUGIN_ROOT}/skills/prompt-engineering/references/evidence-calibration.md`.
+thing"). Read `references/evidence-calibration.md` when the compile
+would name files, APIs, or architecture. Read
+`references/grounded-inquiry.md` before a question packet or a
+multi-file search.
 
 ## When not to engage
 
@@ -141,4 +142,7 @@ agrees with itself.
 
 Apply the held presentation preferences to the finished answer. Lead
 with the answer when the user asked for that. Keep the user's register
-when they wrote in it. Do not narrate that a skill ran unless they ask.
+and language when they wrote in them (identifiers stay as-is). Do not
+narrate that a skill ran unless they ask. Do not print the compiled
+spec, XML scaffolding, or an internal checklist. The user sees the
+work, not the rewrite.

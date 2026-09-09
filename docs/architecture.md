@@ -5,36 +5,30 @@ prompt engineering on Claude Code Agent Skills.
 
 ## Selected runtime design
 
-Three prompt skills, one shared model-guidance tree, the existing
+Two prompt skills, one shared model-guidance tree, the existing
 ten-agent chassis pool, and an eval harness.
 
 - `skills/prompt-runtime/` runs **inline** in the parent conversation.
   It compiles a self-contained execution spec, delegates via the Task
-  tool, and renders the result.
+  tool, and renders the result. Compile owns intervention, diagnostic
+  depth, approach scale, the C0/C1/C2 evidence ceiling, and
+  search-then-packet inquiry.
 - `skills/prompt-optimizer/` is manual
   (`disable-model-invocation: true`) and takes an optional
-  `[target-model] <prompt>` argument.
-- `skills/prompt-engineering/` is manual
-  (`disable-model-invocation: true`). The user wants a prompt or an
-  audit as the artifact, not a task executed. Type router, evidence
-  ceiling, and quality checklist live here; the other two skills load
-  them when a compile would invent names or the deliverable is a
-  reusable prompt of a named kind.
+  `[target-model] <prompt>` argument. The same skill authors or audits
+  a reusable prompt (system, review, image, eval) when that is the
+  artifact.
 - `references/models/` is data: family overlays loaded by the
-  optimizer. Instruction surfaces stay model-agnostic. Extra families
-  (Kimi, GLM, Nova, Phi, Jamba, Perplexity, MiniMax) were absorbed
-  from the refine-skill overlays into `others.md`.
-- `docs/research/upstream/` holds the five source trees this doctrine
-  was merged from. They are documentation, not installed skills.
+  optimizer. Instruction surfaces stay model-agnostic. Family files
+  cover the routed slugs in the index, including Kimi, GLM, Nova, Phi,
+  Jamba, Perplexity, and MiniMax in `others.md`.
 - `agents/` is unchanged. Chassis are sound; mission ceremony is what
   left the automatic path.
 
 A single mega-skill cannot separate the always-loaded automatic surface
 from the argument-driven manual surface. A dozen auto-invocable
 micro-skills would compete in the same 1,536-character listing
-economy — that is why the five upstream trees stay vendored and only
-`prompt-engineering` was promoted to a live command (authoring a
-prompt is a different job from running a task). Hooks were
+economy. Hooks were
 rejected as the primary router — the product must use the supported
 discovery mechanism. A `UserPromptSubmit` hint remains a documented
 fallback if measured recall is insufficient. The 12-case smoke

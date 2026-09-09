@@ -3,7 +3,10 @@
 ## Contents
 
 - [Template](#template)
+- [Intervention](#intervention)
 - [Separation rubric](#separation-rubric)
+- [Diagnostic depth](#diagnostic-depth)
+- [Approach scale](#approach-scale)
 - [Chassis map](#chassis-map)
 - [Worked examples](#worked-examples)
 - [Pre-dispatch check](#pre-dispatch-check)
@@ -56,8 +59,38 @@ constraints, and the evidence line.
 A name that was not supplied by the user and was not observed in the
 repo is not a fact. At request-only evidence, state the outcome and
 the discovery path; do not invent files, APIs, or a stack. Tag
-hypotheses. The evidence ceiling lives with the authoring skill;
-this compile inherits it.
+hypotheses.
+
+Decompose a vague ask into concrete issues before filling slots.
+Separate investigation from action. Infer what done looks like from
+context, and convert implicit assumptions into tagged requirements.
+Keep the user's terminology, language, and examples. Do not expand
+or shrink scope unless they asked.
+
+## Intervention
+
+| Level | When | What the spec does |
+|---|---|---|
+| none | Already names outcome, constraints, and a check | Pass through; at most a recovered-context line |
+| light | Clear but messy | Tidy headings; add no scope |
+| normal | Vague but answerable | Infer, tag, keep moving |
+| strong | Blocked by a fact only the user has | Question packet; still compile the independent work |
+
+The automatic path never prints this spec unless the user asks to see
+it. The spec is a private contract with the executor.
+
+## Diagnostic depth
+
+The Evidence and Constraints slots take a different shape by job.
+The shape is a menu, not extra headings.
+
+| Job | What those slots must make checkable |
+|---|---|
+| Bug | Repro, the disagreement with expected, the sibling paths to sweep |
+| Feature | Constraints, edges, what must stay unchanged |
+| Review | Criteria, the claim under test, the verdict shape |
+| Lookup | Source bounds, recency, the decision the answer supports |
+| Visual | Change vs preserve, reference roles, exact visible text |
 
 ## Separation rubric
 
@@ -77,6 +110,24 @@ Ask of each clause in the user's message and the recovered context:
 it is only how the user wants the final message laid out. When both
 readings fit, put an evidence requirement in the spec ("cite file:line
 and quote the relevant lines") and keep "less writing" as style.
+
+## Approach scale
+
+Pick the cheapest shape that can finish the job:
+
+| Shape | When |
+|---|---|
+| Do it here | Named micro-edit; already-excellent prompt; no missing context |
+| One chassis | One bounded job |
+| Two to four chassis, spawned together | Disjoint comparison or independent read-only sweeps |
+| `/mission` | Outcome-shaped, multi-session, needs a ledger |
+
+Do not collapse two disjoint surfaces into one "bounded" lane to look
+cheaper. Do not inflate a one-file typo into a commission.
+
+Later briefs to a worker carry a path plus "read before acting," not
+a paste of the conversation or the last report. A worker that will
+review or verify does not receive the author's success assertions.
 
 ## Chassis map
 
@@ -166,5 +217,9 @@ Before sending the Task:
 - No presentation clause is in Constraints.
 - Recovered context is selected, not a transcript dump.
 - Assumptions are tagged.
-- Chassis is a real roster name.
+- Chassis is a real roster name, or the approach scale says "do it here."
 - The spec does not point at "the conversation above."
+- Names that were not supplied or observed are absent or tagged as
+  hypotheses.
+- Intervention matches the draft; an already-complete prompt was not
+  inflated.

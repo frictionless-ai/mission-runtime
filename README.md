@@ -64,8 +64,7 @@ mission" still picks it up.
 | You say | What happens |
 |---|---|
 | A lazy or fragmented task — "yeah do that but only fedora" | The automatic runtime compiles a spec and delegates (`prompt-runtime`) |
-| `/prompt-optimizer` plus a prompt | The manual optimizer shows the engineered prompt |
-| `/prompt-engineering` plus a draft | The authoring skill writes or audits a prompt as the artifact |
+| `/prompt-optimizer` plus a prompt | The manual optimizer shows the engineered prompt, or authors a system / review / image prompt |
 | A long-horizon outcome that needs ledgers — `/mission` | The legacy contract-and-ledger loop |
 | "mission status", "what's left?" | A progress report on a legacy mission (`/mission-status`) |
 | "resume the mission" | Picks up a paused legacy mission (`/mission-resume`) |

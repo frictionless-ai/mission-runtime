@@ -32,8 +32,11 @@ not a linear prompt chain: every cycle can reorder, add, or retire work.
    Each task records: traceability (one line linking it to the mission or to
    discovered evidence), expected value, cost, risk, reversibility,
    dependencies, required expertise, evidence needed for completion, and
-   whether it can run in parallel. Mirror to the session task list where
-   the host provides one; queue.md stays authoritative.
+   whether it can run in parallel. Prefer the useful-first slice: the
+   smallest set of lanes that ships observable value, with disjoint
+   surfaces kept as disjoint lanes — do not collapse a multi-surface
+   outcome into one "bounded" task to look cheaper. Mirror to the session
+   task list where the host provides one; queue.md stays authoritative.
 5. **Commission** — for the highest-value unblocked task the orchestrator
    will not do directly, write the commission per the commission reference
    and run its pre-dispatch gate before anyone acts on it. A commission that
@@ -77,7 +80,9 @@ upstream findings.
 
 Run independent read-only work concurrently: architecture mapping, test-suite
 analysis, documentation research, dependency research, issue-history review,
-baseline collection — commission and launch those agents in a single message.
+baseline collection — commission and launch those agents in a single message
+(spawn the ready group, then collect). A worker that will review or verify
+does not receive the author's success assertions.
 Keep dependent work ordered: implementation does not begin from three
 incompatible proposals unless the orchestrator has chosen one or set up
 isolated experiments. How many commissions a task deserves, and the reason,

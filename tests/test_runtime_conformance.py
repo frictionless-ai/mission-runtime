@@ -108,7 +108,6 @@ class SkillConformance(unittest.TestCase):
                 "mission-telemetry",
                 "prompt-runtime",
                 "prompt-optimizer",
-                "prompt-engineering",
             },
         )
 

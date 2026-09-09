@@ -57,8 +57,7 @@ Current ids observed 2026-08-13 (do not treat as exhaustive):
 - Qwen: `Qwen3-*` and Alibaba `qwen3.5`–`qwen3.8` series
 - Llama: `Llama-4-Scout`, `Llama-4-Maverick` (2025-04 format)
 - Kimi / Moonshot, GLM, Nova, Phi, Jamba, Perplexity Sonar, MiniMax M-series:
-  routed through [others.md](others.md); overlays absorbed from
-  `docs/research/upstream/prompt-refine-skill/strategies/` (2026-09-08)
+  routed through [others.md](others.md)
 
 ## Effort knobs
 

@@ -84,11 +84,6 @@ Claim-audit corrections carried into the model files:
 | https://cursor.com/blog/agent-best-practices | undated-but-current | Plan first; add rules after a miss; new chat when looping |
 | https://launchdarkly.com/blog/prompt-engineering-best-practices/ | older-than-2026 (2025-10-30) | Negative control — not used |
 | https://github.com/alishafique3/LLM-Prompt-Engineering-Techniques-and-Best-Practices | older-than-2026 (last commit 2024-07-15) | Excluded |
-| https://github.com/severity1/claude-code-prompt-improver | 2026-09-08 snapshot | Research-first grounded questions; vendored at `docs/research/upstream/claude-code-prompt-improver/` |
-| https://github.com/Apeironics/prompt-refine-skill | 2026-09-08 snapshot | Intervention scale; extra family overlays into `references/models/others.md` |
-| https://github.com/Spielewoy/autoprompt-skill | 2026-09-08 snapshot (docs/contracts only) | Useful-first / independent-review doctrine; not installed as a second orchestrator |
-| https://github.com/Majkey25/prompt-engineering-skill | 2026-09-08 snapshot | Type router, C0/C1/C2 ceiling, quality checklist, `scripts/make_prompt_eval.py` |
-| https://github.com/Hashaam101/prompt-optimizer | 2026-09-08 snapshot (no license file) | Silent-execute vs show-the-prompt; decompose / structure / diagnostic depth |
 
 ## What was not encoded
 

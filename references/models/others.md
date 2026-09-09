@@ -90,8 +90,7 @@ Studio function-calling (lists 3.5–3.8).
 
 ## Kimi / Moonshot
 
-Sources: platform.kimi.ai prompt best practices; overlay from
-`docs/research/upstream/prompt-refine-skill/strategies/kimi.md`.
+Sources: platform.kimi.ai prompt best practices.
 
 - Preserve the user's language. Do not translate a Chinese ask into
   English prompt jargon.
@@ -106,8 +105,7 @@ Sources: platform.kimi.ai prompt best practices; overlay from
 ## GLM
 
 Sources: docs.z.ai thinking mode, function calling, structured output,
-context caching; overlay from
-`docs/research/upstream/prompt-refine-skill/strategies/zai-glm.md`.
+context caching.
 
 - Name the surface: chat, coding, tool use, extraction, or multimodal.
 - Thinking is a host control, not a "think step by step" sentence.
@@ -118,8 +116,7 @@ context caching; overlay from
 
 ## Nova
 
-Sources: docs.aws.amazon.com Nova prompt-engineering guide; overlay
-from `docs/research/upstream/prompt-refine-skill/strategies/amazon-nova.md`.
+Sources: docs.aws.amazon.com Nova prompting guide.
 
 - Name the task type first (analysis / generation / extraction).
 - Bind each modality to a job: what to take from the image or video,
@@ -129,8 +126,7 @@ from `docs/research/upstream/prompt-refine-skill/strategies/amazon-nova.md`.
 
 ## Phi
 
-Sources: Phi Cookbook; overlay from
-`docs/research/upstream/prompt-refine-skill/strategies/microsoft-phi.md`.
+Sources: Phi Cookbook; Azure prompting techniques.
 
 - Keep the prompt short. The window is small.
 - Narrow the job. Pin patterns with one input → output example.
@@ -140,8 +136,7 @@ Sources: Phi Cookbook; overlay from
 
 ## Jamba
 
-Sources: docs.ai21.com prompt engineering; overlay from
-`docs/research/upstream/prompt-refine-skill/strategies/ai21-jamba.md`.
+Sources: docs.ai21.com prompting guide.
 
 - Instruction first, then data, then a short hint that restates the
   requested output.
@@ -153,8 +148,7 @@ Sources: docs.ai21.com prompt engineering; overlay from
 
 ## Perplexity / Sonar
 
-Sources: docs.perplexity.ai prompt guide; overlay from
-`docs/research/upstream/prompt-refine-skill/strategies/perplexity.md`.
+Sources: docs.perplexity.ai prompt guide.
 
 - State the research question and the decision the answer should
   support.
@@ -167,8 +161,7 @@ Sources: docs.perplexity.ai prompt guide; overlay from
 
 ## MiniMax
 
-Sources: platform.minimax.io M-series usage tips; overlay from
-`docs/research/upstream/prompt-refine-skill/strategies/minimax.md`.
+Sources: platform.minimax.io M-series usage tips.
 
 - Flat labeled sections: task, context, sources, constraints,
   examples, tool policy, output.
