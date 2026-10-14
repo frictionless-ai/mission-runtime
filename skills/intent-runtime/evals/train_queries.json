@@ -1,0 +1,78 @@
+[
+  {
+    "query": "what nearby systems have to stay consistent with this rename",
+    "should_trigger": true
+  },
+  {
+    "query": "please continue the plan, you're still not done",
+    "should_trigger": true
+  },
+  {
+    "query": "make this reliable",
+    "should_trigger": true
+  },
+  {
+    "query": "clean up this codebase",
+    "should_trigger": true
+  },
+  {
+    "query": "no not that machine, the fedora desktop",
+    "should_trigger": true
+  },
+  {
+    "query": "choose the next ce skill and continue wherever you believe",
+    "should_trigger": true
+  },
+  {
+    "query": "bro why is this still broken",
+    "should_trigger": true
+  },
+  {
+    "query": "my manager wants the linux box production-ready, you know the one",
+    "should_trigger": true
+  },
+  {
+    "query": "start a mission: make this reliable",
+    "should_trigger": true
+  },
+  {
+    "query": "what else has to move if we only ship the named slice",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a --days N flag to scripts/mr_report.py that filters sessions to the last N days. Must not change default behavior when omitted. Add a unittest that an empty store still prints the existing empty-store message.",
+    "should_trigger": false
+  },
+  {
+    "query": "infer the regex for these logs",
+    "should_trigger": false
+  },
+  {
+    "query": "how's the mission going",
+    "should_trigger": false
+  },
+  {
+    "query": "infer the return type of parse_frontmatter",
+    "should_trigger": false
+  },
+  {
+    "query": "infer a commit message for this one-line typo",
+    "should_trigger": false
+  },
+  {
+    "query": "stop recording my prompts",
+    "should_trigger": false
+  },
+  {
+    "query": "/lfg",
+    "should_trigger": false
+  },
+  {
+    "query": "./scripts/build.sh",
+    "should_trigger": false
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  }
+]

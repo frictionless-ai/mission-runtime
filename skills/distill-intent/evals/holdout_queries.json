@@ -1,0 +1,10 @@
+[
+  {"query": "peel the process off this design doc and keep the outcome", "should_trigger": true},
+  {"query": "the ticket listed a file tree and a schema, I just want what should exist", "should_trigger": true},
+  {"query": "calibration repair became the new goal, distill it back", "should_trigger": true},
+  {"query": "lgtm", "should_trigger": false},
+  {"query": "/ce-plan", "should_trigger": false},
+  {"query": "infer why pytest is skipping that test", "should_trigger": false},
+  {"query": "please continue the plan, you're still not done", "should_trigger": false},
+  {"query": "write the compiled_prompt from this contract only", "should_trigger": false}
+]

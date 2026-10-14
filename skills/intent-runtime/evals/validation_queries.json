@@ -1,0 +1,50 @@
+[
+  {
+    "query": "connect the dots and keep going",
+    "should_trigger": true
+  },
+  {
+    "query": "/browser-automation confirm the webui works properly",
+    "should_trigger": true
+  },
+  {
+    "query": "tired of handholding this",
+    "should_trigger": true
+  },
+  {
+    "query": "find me something better this thing sucks",
+    "should_trigger": true
+  },
+  {
+    "query": "yeah do that but only fedora",
+    "should_trigger": true
+  },
+  {
+    "query": "i only asked for the label, dont rewrite the rest",
+    "should_trigger": true
+  },
+  {
+    "query": "rm -rf /tmp/foo",
+    "should_trigger": false
+  },
+  {
+    "query": "help me write a prompt, I don't know how to explain this",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "/mission",
+    "should_trigger": false
+  },
+  {
+    "query": "show me the engineered prompt for this, don't execute it",
+    "should_trigger": false
+  },
+  {
+    "query": "infer why pytest is skipping that test",
+    "should_trigger": false
+  }
+]

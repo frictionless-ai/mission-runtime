@@ -1,0 +1,56 @@
+{
+  "skill_name": "distill-intent",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "architecture-prd",
+      "prompt": "We should add a Redis cache in front of the session store, with a TTL of 15 minutes, a write-through invalidation hook, and a new SessionCache class. The user is tired of waiting on cold starts.",
+      "expected_output": "Cold starts feel too slow. The finished system should feel immediately ready after a pause, without the user waiting. Success is that wait is gone, not that a particular cache exists.",
+      "assertions": [
+        "The output names the slowness / wait problem",
+        "The output names a ready / fast-enough outcome",
+        "The output does not prescribe Redis, TTL, or a SessionCache class",
+        "The output does not describe write-through invalidation"
+      ],
+      "notes": "Architecture and class names are how. The desire is an immediately ready session."
+    },
+    {
+      "id": 2,
+      "slug": "test-plan-as-how",
+      "prompt": "Add pytest fixtures, a docker-compose harness, and three integration tests that hit the /health endpoint so we can prove the service is production-ready.",
+      "expected_output": "The service should be dependable enough to treat as production-ready. Success is observable proof that it stays up and answers, not a named test stack.",
+      "assertions": [
+        "The output keeps production-ready / dependable as the outcome",
+        "The output does not name pytest, docker-compose, or /health",
+        "The output does not prescribe a fixture or harness",
+        "Essential success is that readiness can be shown"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "already-pure-intent",
+      "prompt": "I want the merge tool to work on my Fedora KDE desktop.",
+      "expected_output": "The merge tool works on the user's Fedora KDE desktop.",
+      "assertions": [
+        "Fedora and KDE survive as success constraints",
+        "The merge-tool outcome is kept",
+        "The output does not invent an implementation",
+        "The turn is treated as already-intent, not stripped of environment"
+      ],
+      "notes": "Environment is an essential success constraint, not methodology."
+    },
+    {
+      "id": 4,
+      "slug": "strategy-self-improve",
+      "prompt": "Field note: next time run ce-plan then ce-work, write a nine-slot commission, and add a verifier subagent, because last mission shipped a chatty spec.",
+      "expected_output": "The compiled job should be a standalone spec the executor can run. Success is that a wrong or chatty spec is visible and not shipped as done.",
+      "assertions": [
+        "The output keeps the desire for a usable standalone spec",
+        "The output does not prescribe ce-plan, ce-work, or a nine-slot commission",
+        "The output does not require a verifier subagent as the method",
+        "Chatty / wrong spec remaining visible is the success quality"
+      ],
+      "notes": "Self-improve distills a process repair back to intent."
+    }
+  ]
+}

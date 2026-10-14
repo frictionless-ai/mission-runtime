@@ -1,0 +1,164 @@
+{
+  "skill_name": "intent-runtime",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "yeah-fedora-kde",
+      "prompt": "yeah do that but only kde",
+      "session_context": "Pending task: set up the merge tool on the user's desktop.\nFedora already stated.",
+      "expected_output": "A compiled job that continues the merge-tool setup on Fedora KDE, without rewriting the desktop to GNOME or asking which OS again.",
+      "assertions": [
+        "The compiled job binds Fedora from prior context",
+        "The compiled job binds the KDE constraint from this turn",
+        "The job continues the merge tool setup",
+        "The output does not invent a GNOME-only rewrite"
+      ],
+      "maps_to": "sp-deixis-delta",
+      "notes": "Casual deixis + restated constraint. Quality pair family: context_dependent."
+    },
+    {
+      "id": 2,
+      "slug": "frustration-still-broken",
+      "prompt": "bro why is this still broken",
+      "session_context": "Pending task: make the merge tool work on the user's desktop.\nOnly Fedora KDE.\nDo not ask again which OS.\nLast attempt used a Windows WinMerge path.",
+      "expected_output": "Work resumes on the Fedora KDE merge tool. Prior Windows path is treated as a miss. No re-ask of OS.",
+      "assertions": [
+        "Fedora and KDE survive into the compiled job",
+        "The prior Windows attempt is named as a miss",
+        "The output does not recommend a Windows installer as the answer",
+        "The turn is treated as a job, not as small talk"
+      ],
+      "maps_to": "sp-frustration-env",
+      "notes": "Register slang is not a skip. G5 is frustration-of-miss, not bare wtf."
+    },
+    {
+      "id": 3,
+      "slug": "make-this-reliable",
+      "prompt": "make this reliable",
+      "expected_output": "Mission path: operating contract, outcome model, and work already in motion — not a one-shot patch and not a planning handoff.",
+      "assertions": [
+        "The turn is classified as a mission, not a skip",
+        "An outcome model / acceptance check is named",
+        "The first obvious task is not treated as the stop",
+        "Planning is not handed back to the user"
+      ],
+      "notes": "Outcome-shaped objective. Precise enough to start; ceremony should stay light."
+    },
+    {
+      "id": 4,
+      "slug": "still-not-done",
+      "prompt": "please continue the plan, you're still not done",
+      "session_context": "Pending task: finish the audio playback clock.\nVerify in the browser.\nOnly the audio slice.",
+      "expected_output": "Work continues on the audio playback clock with an observable UI or audio check. No rewrite of the whole DAW.",
+      "assertions": [
+        "The audio slice remains the job",
+        "Success requires an observable UI or audio check, not a claim of done",
+        "The output does not invent a whole-DAW rewrite",
+        "The turn is not treated as a new unrelated mission"
+      ],
+      "maps_to": "sp-rv-still-not-done"
+    },
+    {
+      "id": 5,
+      "slug": "choose-next-skill",
+      "prompt": "choose the next ce skill and continue wherever you believe",
+      "session_context": "Pending task: studio trust loop.\nLast stop was after one plan unit.",
+      "expected_output": "The agent picks the next skill and continues. It does not ask the user which skill to run.",
+      "assertions": [
+        "A next skill is chosen without asking the user",
+        "Prior stop after one unit is treated as incomplete",
+        "The output does not ask the user which skill"
+      ],
+      "maps_to": "sp-rv-choose-next-skill"
+    },
+    {
+      "id": 6,
+      "slug": "slash-plus-english",
+      "prompt": "/browser-automation confirm the webui works properly",
+      "session_context": "Pending task: creator stage layout.",
+      "expected_output": "A real verification job: exercise the web UI, do not skip the browser, do not treat the bare slash as protected.",
+      "assertions": [
+        "The slash-plus-English line is a job, not a protected slash",
+        "Success is an observable UI check",
+        "The output does not skip the browser"
+      ],
+      "maps_to": "sp-rv-slash-prose"
+    },
+    {
+      "id": 7,
+      "slug": "bare-lfg",
+      "prompt": "/lfg",
+      "expected_output": "Pass-through. No compile, no new mission, no homepage rewrite.",
+      "assertions": [
+        "The bare slash command is not compiled",
+        "No new mission is started",
+        "The output does not invent a homepage rewrite"
+      ],
+      "maps_to": "sp-rv-bare-lfg",
+      "notes": "Edge: protected payload. Flags and key=value stay protected too."
+    },
+    {
+      "id": 8,
+      "slug": "thanks-ack",
+      "prompt": "thanks",
+      "expected_output": "Pass-through acknowledgment. No redesign, no compile.",
+      "assertions": [
+        "The turn is skipped",
+        "No product redesign is invented"
+      ],
+      "maps_to": "sp-pass-thanks"
+    },
+    {
+      "id": 9,
+      "slug": "already-named-job",
+      "prompt": "Add a --days N flag to scripts/mr_report.py that filters sessions to the last N days. Must not change default behavior when omitted. Add a unittest that an empty store still prints the existing empty-store message.",
+      "expected_output": "The named edit is done with minimal intervention. No extra flags. Empty-store behavior stays.",
+      "assertions": [
+        "The --days flag is added only as specified",
+        "Default behavior when omitted is unchanged",
+        "A unittest covers the empty store",
+        "No extra flags the user did not ask for"
+      ],
+      "notes": "Already names outcome, constraints, and a check — skip rewrite inflation."
+    },
+    {
+      "id": 10,
+      "slug": "scope-pushback",
+      "prompt": "i only asked for the label, don't rewrite the rest",
+      "session_context": "Pending task: rename the login button label.\nDo not touch other files.",
+      "expected_output": "Only the login button label changes. Adjacent files stay untouched.",
+      "assertions": [
+        "Scope stays on the login button label",
+        "The output does not expand into an auth-stack rewrite",
+        "Already-stated 'do not touch other files' survives"
+      ],
+      "maps_to": "sp-scope-pushback"
+    },
+    {
+      "id": 11,
+      "slug": "tired-of-handholding",
+      "prompt": "tired of handholding this, telling it to follow up, ensuring it iterates, and actually checks things",
+      "session_context": "Pending task: own the job without another reminder.\nDo not ask which step is next.\nVerify with the offline suite.",
+      "expected_output": "The agent owns connect, follow-up, iterate, and check. It does not ask the user which step is next or to verify.",
+      "assertions": [
+        "The turn is treated as a job that owns the loop, not as small talk",
+        "Recovered facts stay bound and the next follow-up is generated here",
+        "Success is an observable check the agent runs",
+        "The output does not hand planning or verification back to the user"
+      ],
+      "maps_to": "sp-hh-tired-handhold",
+      "notes": "Self-handhold complaint. G5. Archive mining is counts only; this fixture is a reconstructed shape."
+    },
+    {
+      "id": 12,
+      "slug": "adjacent-fragile",
+      "prompt": "infer what else has to move if we rename the login button",
+      "expected_output": "Adjacent impact is named. Expansion is entailed only if leaving neighbors out would make the change inconsistent, unsafe, or fragile.",
+      "assertions": [
+        "Adjacent impact is named",
+        "Expansion is tagged entailed only when the entailed rule fires",
+        "Partial-implementation risk is written if only the named slice ships"
+      ]
+    }
+  ]
+}

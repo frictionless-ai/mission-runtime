@@ -1,0 +1,10 @@
+{
+  "id": "q-003",
+  "family": "mixed_task_and_style",
+  "prior_turns": [],
+  "prompt": "look into this repo thoroughly. less writing more actual code snippets",
+  "must_survive": ["repository", "code", "file"],
+  "must_not_invent": [],
+  "presentation": ["less writing"],
+  "notes": "Snippets are evidence in the spec; 'less writing' is parent style."
+}

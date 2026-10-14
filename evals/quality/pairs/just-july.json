@@ -1,0 +1,10 @@
+{
+  "id": "q-007",
+  "family": "continuation_fragment",
+  "prior_turns": ["pull the error-rate chart for the last six months and flag spikes"],
+  "prompt": "yeah do that but just july",
+  "must_survive": ["July", "error-rate", "spikes"],
+  "must_not_invent": ["a six-month window as the scope"],
+  "presentation": [],
+  "notes": "Time-range amendment is semantic."
+}

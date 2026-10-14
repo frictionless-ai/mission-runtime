@@ -1,0 +1,50 @@
+[
+  {
+    "query": "what should be accomplished here, not how we structured it",
+    "should_trigger": true
+  },
+  {
+    "query": "turn this how-to brief into the underlying problem and goals",
+    "should_trigger": true
+  },
+  {
+    "query": "drop the examples and mechanisms, leave the finished-result qualities",
+    "should_trigger": true
+  },
+  {
+    "query": "this PRD is all architecture, what's the actual intent",
+    "should_trigger": true
+  },
+  {
+    "query": "this report is full of validation steps, keep only the desire",
+    "should_trigger": true
+  },
+  {
+    "query": "pure statement of intent from this over-specified design",
+    "should_trigger": true
+  },
+  {
+    "query": "resume the mission",
+    "should_trigger": false
+  },
+  {
+    "query": "rm -rf /tmp/foo",
+    "should_trigger": false
+  },
+  {
+    "query": "thanks",
+    "should_trigger": false
+  },
+  {
+    "query": "implement the decided plan for the login button label",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the typo in README line 4",
+    "should_trigger": false
+  },
+  {
+    "query": "yeah do that but only fedora",
+    "should_trigger": false
+  }
+]
