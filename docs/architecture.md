@@ -10,9 +10,11 @@ ten-agent chassis pool, and an eval harness.
 
 - `skills/prompt-runtime/` runs **inline** in the parent conversation.
   It compiles a self-contained execution spec, delegates via the Task
-  tool, and renders the result. Compile owns intervention, diagnostic
-  depth, approach scale (score before dispatch; probe vs ruler), the
-  C0/C1/C2 evidence ceiling, and search-then-packet inquiry.
+  tool, and renders the result.   Intake is one reference: recover at full fidelity, auto-answer
+  settled branches, then interview remaining ones (thoroughness
+  follows size). Compile owns intervention, diagnostic depth, approach
+  scale (score before dispatch; probe vs ruler), and the C0/C1/C2
+  evidence ceiling.
 - `skills/prompt-optimizer/` is manual
   (`disable-model-invocation: true`) and takes an optional
   `[target-model] <prompt>` argument. The same skill authors or audits

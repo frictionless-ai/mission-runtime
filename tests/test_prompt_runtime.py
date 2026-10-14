@@ -334,10 +334,43 @@ class NewSkillSurfaces(unittest.TestCase):
 
     def test_runtime_links_its_references_once(self):
         body = (REPO / "skills" / "prompt-runtime" / "SKILL.md").read_text()
+        self.assertEqual(body.count("references/intake.md"), 1)
         self.assertEqual(body.count("references/compile-spec.md"), 1)
-        self.assertEqual(body.count("references/context-recovery.md"), 1)
         self.assertEqual(body.count("references/evidence-calibration.md"), 1)
-        self.assertEqual(body.count("references/grounded-inquiry.md"), 1)
+        for retired in (
+            "references/creation-intake.md",
+            "references/context-recovery.md",
+            "references/grounded-inquiry.md",
+        ):
+            self.assertEqual(body.count(retired), 0, retired)
+
+    def test_runtime_intake_is_the_single_recover_file(self):
+        refs = REPO / "skills" / "prompt-runtime" / "references"
+        self.assertTrue((refs / "intake.md").is_file())
+        for retired in (
+            "creation-intake.md",
+            "context-recovery.md",
+            "grounded-inquiry.md",
+        ):
+            self.assertFalse(
+                (refs / retired).exists(),
+                f"{retired} should have been folded into intake.md",
+            )
+
+    def test_creation_intake_recovers_before_asking(self):
+        text = (
+            REPO / "skills" / "prompt-runtime" / "references" / "intake.md"
+        ).read_text()
+        for phrase in (
+            "before compile",
+            "full fidelity",
+            "one question",
+            "recommended answer",
+            "Remaining questions",
+            "Recover first",
+            "two to four concrete options",
+        ):
+            self.assertIn(phrase, text, phrase)
 
 
 if __name__ == "__main__":

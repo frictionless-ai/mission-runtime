@@ -4,3 +4,9 @@
 # Python bytecode from the telemetry scripts and tests
 __pycache__/
 *.py[cod]
+
+# Headless eval transcripts (API output; not source)
+evals/**/artifacts/
+
+# Machine-local Compound Engineering overrides
+.compound-engineering/*.local.yaml

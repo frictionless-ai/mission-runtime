@@ -63,7 +63,7 @@ mission" still picks it up.
 
 | You say | What happens |
 |---|---|
-| A lazy or fragmented task — "yeah do that but only fedora" | The automatic runtime compiles a spec and delegates (`prompt-runtime`) |
+| A lazy or fragmented task — "yeah do that but only fedora" | The automatic intent runtime compiles a spec and delegates (`intent-runtime`) |
 | `/prompt-optimizer` plus a prompt | The manual optimizer shows the engineered prompt, or authors a system / review / image prompt |
 | A long-horizon outcome that needs ledgers — `/mission` | The legacy contract-and-ledger loop |
 | "mission status", "what's left?" | A progress report on a legacy mission (`/mission-status`) |

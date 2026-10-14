@@ -25,6 +25,7 @@ READ_ONLY_AGENTS = {
     "regression-investigator",
     "adversarial-critic",
     "commissioned-analyst",
+    "prompt-engineer",
 }
 WRITER_AGENTS = {"implementation-engineer", "test-engineer", "docs-writer"}
 WRITE_TOOLS = {"Write", "Edit", "NotebookEdit"}
@@ -101,6 +102,8 @@ class SkillConformance(unittest.TestCase):
         self.assertEqual(
             {p.parent.name for p in SKILLS},
             {
+                "distill-intent",
+                "intent-runtime",
                 "mission",
                 "mission-brief",
                 "mission-resume",
@@ -479,6 +482,41 @@ class ManifestParity(unittest.TestCase):
             "a marketplace-entry version is silently ignored in favor of "
             "plugin.json; keeping it out avoids skew",
         )
+
+
+class ProjectHardening(unittest.TestCase):
+    """Repo-local Cursor/CE surfaces that keep the seven-skill plugin
+    from drifting. They are not plugin skills and must not join the roster."""
+
+    def test_ce_example_config_exists(self):
+        self.assertTrue(
+            (REPO / ".compound-engineering" / "config.example.yaml").is_file()
+        )
+
+    def test_strategy_names_recovery(self):
+        text = (REPO / "STRATEGY.md").read_text(encoding="utf-8")
+        self.assertIn("last_updated: 2026-09-09", text)
+        self.assertIn("full fidelity", text)
+
+    def test_cursor_rule_always_applies(self):
+        rules = list((REPO / ".cursor" / "rules").glob("*.mdc"))
+        self.assertTrue(rules, "expected a project rule under .cursor/rules/")
+        text = rules[0].read_text(encoding="utf-8")
+        self.assertIn("alwaysApply: true", text)
+        self.assertIn("seven skills", text)
+
+    def test_cursor_hook_is_fail_open(self):
+        hooks = json.loads((REPO / ".cursor" / "hooks.json").read_text())
+        self.assertEqual(hooks["version"], 1)
+        entry = hooks["hooks"]["afterFileEdit"][0]
+        self.assertFalse(entry.get("failClosed", False))
+        script = REPO / entry["command"]
+        self.assertTrue(script.is_file(), entry["command"])
+
+    def test_plugin_author_stays_out_of_the_chassis_roster(self):
+        author = REPO / ".cursor" / "agents" / "plugin-author.md"
+        self.assertTrue(author.is_file())
+        self.assertFalse((REPO / "agents" / "plugin-author.md").exists())
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ shape satisfies what the commission needs.
 | regression-investigator | Reproduce failures, bisect, root-cause, sibling-defect sweeps | read + run, read-only by charter |
 | docs-writer | READMEs, runbooks, changelogs, doc-vs-behavior drift | write, docs files only |
 | adversarial-critic | Falsify claims of completion; independent audit before declaring done | read + run, read-only by charter |
+| prompt-engineer | Render an execution contract into a self-contained compiled prompt | read-only contract rendering |
 
 Enforcement of these boundaries is layered: each agent's `tools:` frontmatter
 excludes what it must not use, and agents holding Bash for inspection carry a

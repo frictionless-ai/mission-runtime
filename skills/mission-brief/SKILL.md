@@ -20,13 +20,20 @@ They are holding a situation they have not had to put into words yet, and
 the fastest way to get it is to be easy to correct rather than expensive to
 answer.
 
-Nothing in this skill blocks. Start the work that is already clear, run the
-brief alongside it, and let silence keep the work running.
+Nothing in this skill blocks independent inspection. Start the reading
+that is already clear, run the brief alongside it, and let silence keep
+that work running. When the mission is a create, the new artifact waits
+on intake: recover first, then remaining cards.
 
 ## When to run a brief
 
 Run one when two or more of the four decision inputs are missing and cannot
-be recovered from the repository, the prior conversation, or the ledgers.
+be recovered from the repository, the prior conversation, `docs/`, or the
+ledgers. When the mission is a create, read
+`${CLAUDE_PLUGIN_ROOT}/skills/prompt-runtime/references/intake.md`
+before the first card: recover every already-known answer at full
+fidelity, auto-answer branches the user has not redirected, and walk
+only what is still open.
 These four are the inputs that change what gets built; everything else can
 be defaulted and logged.
 
@@ -47,11 +54,13 @@ not the word count.
 
 ## The ceiling
 
-At most three answer cards, in one turn, once per mission. Past that,
+At most three remaining answer cards after recovery, once per mission,
+one card per turn so dependent branches resolve in order. Past that,
 default the rest, register them as assumptions, and build. A user who is
 already tired of explaining will not be rescued by a fourth question, and
 the mission's own question gate governs anything that genuinely blocks
-later.
+later. Thoroughness follows the size of the create: a named micro-create
+gets zero cards; a multi-surface create may use the full three.
 
 ## Open by staking a reading
 
@@ -65,8 +74,11 @@ State it, hedge it honestly, name the one thing that would change it:
 > to stop needing manual steps. Fairly confident. What I cannot tell from
 > here is whether the Ubuntu path has to keep working unchanged.
 
-Then the cards. Then the work already in motion. A brief that opens with
-"could you clarify?" has spent the user's attention and returned nothing.
+Then the next remaining card — one decision, with the recommended
+answer marked. Then the inspection already in motion. A brief that
+opens with "could you clarify?" has spent the user's attention and
+returned nothing. Do not send a card whose answer is already in the
+conversation, `docs/`, or the ledgers.
 
 ## Answer cards
 
@@ -137,8 +149,9 @@ first, and the card resolves how to act on it, not whether to.
 
 - A specified ask does not get a brief. When outcome and boundary are both
   present, run the mission and let the readback carry the interpretation.
-- A brief never delays work. Independent tasks start in the same turn the
-  cards are offered.
+- A brief never delays independent inspection. The new artifact of a
+  create waits on remaining load-bearing branches being settled or
+  defaulted.
 - A card is not a permission request. "Which of these two?" is a card;
   "shall I proceed?" is a disguised permission request and does not belong
   in one.

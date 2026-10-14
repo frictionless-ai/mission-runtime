@@ -113,6 +113,9 @@ and quote the relevant lines") and keep "less writing" as style.
 
 ## Approach scale
 
+A create still in intake is not dispatched. Recover and settle
+remaining load-bearing branches first.
+
 Score the job before picking a row, on five axes used as a starting set
 (no ablation in this repo): complexity, urgency, locality, taste
 (judgment vs typing), volume. High volume and low taste stay cheap

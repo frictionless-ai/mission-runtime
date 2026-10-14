@@ -53,7 +53,10 @@ authority tiers and is honored.
 
 Before touching code, spend one focused pass converting sparse intent into an
 operating contract. Read `references/intent-contract.md` now and follow it.
-In short:
+When the mission is a create, recover every already-known answer
+(conversation, `docs/`, ledgers, the repo) at full fidelity before asking,
+and walk only remaining load-bearing branches, one at a time, scaled to
+the size of the create. In short:
 
 1. Recover the need behind the ask: the stated request is evidence about an
    underlying problem, and the mission serves the problem — a request that
@@ -81,11 +84,14 @@ In short:
 
 When the ask is too underspecified to build from — two or more of outcome,
 boundary, situation, and criteria still missing after inspection — run the
-`mission-brief` skill in the same turn as the readback. It offers those
-decisions as answer cards with autofilled options and defaults that fire on
-silence, which costs the user a keystroke instead of a paragraph and delays
-no work. It is not an exception to the question gate: a card that would stop
-progress if unanswered is a gate question and follows the gate's rules.
+`mission-brief` skill in the same turn as the readback. It recovers
+already-known answers first, then offers remaining decisions as answer
+cards with autofilled options and defaults that fire on silence, one
+card per turn, which costs the user a keystroke instead of a paragraph.
+Inspection continues; a create waits on remaining load-bearing
+branches. It is not an exception to the question gate: a card that
+would stop progress if unanswered is a gate question and follows the
+gate's rules.
 
 ## Durable memory
 

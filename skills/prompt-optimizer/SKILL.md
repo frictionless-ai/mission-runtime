@@ -61,8 +61,7 @@ Specificity follows
 For an execution spec, follow the automatic runtime's compile
 procedure — read
 `${CLAUDE_PLUGIN_ROOT}/skills/prompt-runtime/references/compile-spec.md`
-and, when the prompt is a fragment, the context-recovery reference
-beside it. Apply the family overlay only as calibration on top of the
+and, when the prompt is a fragment, the intake reference beside it. Apply the family overlay only as calibration on top of the
 generic core: effort knobs, verification policy, output-contract
 mechanics, context order. Do not copy a provider manual into the
 result.

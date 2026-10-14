@@ -1,6 +1,6 @@
 ---
 name: mission-runtime
-last_updated: 2026-08-12
+last_updated: 2026-09-09
 ---
 
 # mission-runtime Strategy
@@ -15,12 +15,14 @@ themselves.
 
 ## Our approach
 
-The runtime does the prompt engineering the user skipped. It reconstructs the
-need behind the message, writes it down as a contract, and synthesizes the
-specialist roles and briefs that this particular mission demands — every
-generated line traceable to the request or to gathered evidence, and checked
-for drift before anyone acts on it. The bet is on generated specification,
-rather than on a fixed agent roster or on asking the user more questions.
+The runtime does the prompt engineering the user skipped. It recovers the
+job at full fidelity from the conversation, `docs/`, and the repo so the
+user does not re-explain; it asks only remaining branches that still
+change a create. It writes a contract or spec, and synthesizes the
+specialist briefs this job demands — every generated line traceable to
+the request or to gathered evidence. The bet is on recovered
+specification, not on a larger question list and not on teaching the user
+to prompt.
 
 ## Who it's for
 
@@ -51,9 +53,10 @@ writing the brief and without supervising each step.
 
 ### Intent reconstruction
 
-Recovering the need behind a sparse message and fixing it as a contract: the
-diagnosis, the confidence tiers, the readback, and the non-blocking questions
-the user can answer or ignore.
+Recovering the need behind a sparse or glossed message and fixing it as a
+contract or spec: create intake first, auto-answer settled branches, then
+the diagnosis, the confidence tiers, the readback, and the remaining
+questions the user can answer or ignore.
 
 _Why it serves the approach:_ every generated brief inherits the errors of the
 reconstruction it came from, so this is where drift is cheapest to catch.

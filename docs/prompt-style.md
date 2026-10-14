@@ -171,6 +171,7 @@ One term per concept, everywhere:
 | A delegation's role and brief, one artifact | the commission |
 | A blocking ask, with default and silence behavior | the question packet |
 | The opening exchange that recovers an underspecified ask | brief |
+| First pass that recovers a create before compile | creation intake |
 | One decision offered with pre-filled options and a default | answer card |
 | The card option that waives further questions | hands-off mode |
 | Outcome, boundary, situation, criteria | decision inputs |

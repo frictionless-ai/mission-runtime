@@ -2,24 +2,26 @@
 name: prompt-runtime
 description: >
   This skill should be used when the user's message is a real task that
-  would execute poorly if taken literally — short follow-up fragments
-  ("yeah do that", "just july", "only fedora"), deixis ("what's this
-  mean", "the thing", "do the same for that one"), frustrated debugging
-  ("bro why is this broken", "why tf is it sorting like this"), vague
-  lookup or replacement ("look this up", "find me something better this
-  thing sucks"), a correction after the original ask, or a mix of the
-  job with how the answer should read ("less writing", "plain English",
-  "give me the answer first"). It reconstructs a self-contained
-  execution spec from the conversation, delegates the work, and applies
-  presentation preferences only when answering the user. Do not use for
-  thanks/ok/lgtm, talk about the assistant itself, a one-line typo fix
-  that already names the file, or a prompt that already names the
-  outcome, the constraints, and a check.
+  would execute poorly if taken literally — create or build asks
+  ("build this", "create a", "add a feature", "grill me"), short
+  follow-up fragments ("yeah do that", "just july", "only fedora"),
+  deixis ("what's this mean", "the thing", "do the same for that one"),
+  frustrated debugging ("bro why is this broken", "why tf is it
+  sorting like this"), vague lookup or replacement ("look this up",
+  "find me something better this thing sucks"), a correction after the
+  original ask, or a mix of the job with how the answer should read
+  ("less writing", "plain English", "give me the answer first"). It
+  reconstructs a self-contained execution spec from the conversation,
+  delegates the work, and applies presentation preferences only when
+  answering the user. Do not use for thanks/ok/lgtm, talk about the
+  assistant itself, a one-line typo fix that already names the file,
+  or a prompt that already names the outcome, the constraints, and a
+  check.
 when_to_use: >
-  Casual, lazy, slangy, typo-filled, or context-dependent task messages
-  from a human who is not writing a spec. Skip thanks/ok, questions
-  about the assistant, already-specified coding tasks, and one-line
-  named typo fixes.
+  Casual, lazy, slangy, typo-filled, or context-dependent task
+  messages, including create/build asks that still need a recovered
+  spec. Skip thanks/ok, questions about the assistant,
+  already-specified coding tasks, and one-line named typo fixes.
 metadata:
   version: "0.6.0"
 ---
@@ -32,13 +34,21 @@ self-contained execution spec, delegate the work, and render the result
 in the user's preferred style. The user should not have to know this
 happened.
 
-Read `references/compile-spec.md` before the first compile. Read
-`references/context-recovery.md` when the current message depends on an
-earlier turn (fragments, deixis, corrections, "that" / "this" / "the
-thing"). Read `references/evidence-calibration.md` when the compile
-would name files, APIs, or architecture. Read
-`references/grounded-inquiry.md` before a question packet or a
-multi-file search.
+Read `references/intake.md` before the first compile — always on a
+create, a fragment, or a turn that would become a question. Read
+`references/compile-spec.md` before the first compile. Read
+`references/evidence-calibration.md` when the compile would name
+files, APIs, or architecture.
+
+## Intake
+
+Recover first. Write the job at full fidelity, including what a gloss
+was standing in for. Auto-answer settled branches unless the user
+redirected. Interview only remaining branches that still change the
+work, one at a time, each with a recommended answer. Thoroughness
+follows the size of the job. A create that already names the outcome,
+the constraints, and a check skips intake. Building a new artifact
+waits on remaining load-bearing branches; other work does not.
 
 ## When not to engage
 
@@ -98,15 +108,6 @@ me the answer first", and "don't sound like AI" are presentation.
 Ambiguous cases default to the spec.
 
 Do not send the presentation block to the executor.
-
-## Question gate
-
-Pause for the user only when blocked by a fact only they can provide,
-an irreversible or destructive decision, or a real scope change. Search
-the conversation and the repo first so every option is a finding, not
-a guess. Every surviving question is a packet: options, a recommended
-default, and what happens on silence. Reversible evidence-backed
-choices are made and logged as assumptions.
 
 ## Delegate
 

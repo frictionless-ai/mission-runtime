@@ -108,12 +108,14 @@ Also cut:
 - Cards whose options are not mutually exclusive, so picking one does not
   actually decide anything.
 - Cards that differ only in wording — three phrasings of the same plan.
-- Cards asking for information the repository answers. Read it instead.
+- Cards asking for information the repository, `docs/`, the conversation,
+  or the ledgers already answer. Read it instead.
 - Cards asking permission. "Shall I start?" is not a decision; it is the
   disguised permission request the runtime does not make.
 - Cards about the user rather than the work. The brief recovers what to
   build.
-- A fourth card in the same turn. Three is the ceiling; default the rest.
+- A fourth remaining card this brief. Three is the ceiling after
+  recovery; default the rest. Remaining cards ship one per turn.
 
 ## Worked cards
 
