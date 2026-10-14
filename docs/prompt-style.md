@@ -109,6 +109,10 @@ One term per concept, everywhere:
 | `.mission/state.md` | the resume capsule |
 | A delegation's full brief | packet |
 | An agent's returned output | report |
+| The opening exchange that recovers an underspecified ask | brief |
+| One decision offered with pre-filled options and a default | answer card |
+| The card option that waives further questions | hands-off mode |
+| Outcome, boundary, situation, criteria | decision inputs |
 | `~/.missionruntime/` | the store |
 | Loop stages | interpret, inspect, model, queue, execute, verify, update memory, generate follow-ups, replan |
 
